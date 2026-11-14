@@ -17,11 +17,13 @@ We are building a system that retrieves musically similar songs directly from
 audio --- genre, mood, instrumentation, production style --- rather than from
 artist or genre metadata. The pipeline segments each track, embeds segments
 with a pretrained audio-language model (CLAP), pools to a song-level vector,
-and ranks candidates by cosine similarity. \textbf{No real music has been
-embedded or evaluated yet.} This note reports three small sanity checks, run
-on synthetic data with known ground truth, confirming that the core
-mechanics --- the encoder's output, community detection, and segment-level
-comparison --- behave as intended before we run them on real music.
+and ranks candidates by cosine similarity. \textbf{No tagged music dataset
+(e.g.\ MTG-Jamendo) has been embedded or evaluated yet.} This note reports
+three small sanity checks on synthetic data with known ground truth,
+confirming that the core mechanics --- the encoder's output, community
+detection, and segment-level comparison --- behave as intended, followed by
+a first qualitative look at real, licensed audio clips run through the same
+pipeline.
 \end{abstract}
 
 \section{Pipeline}
@@ -85,12 +87,54 @@ level instead correctly surfaced the two genuine partial matches.
   \label{tab:segments}
 \end{table}
 
+\section{A first look at real audio}
+
+The checks above use synthetic data; as a first step onto real audio, we ran
+the same pipeline on 10 short, real, licensed music clips spanning several
+styles (classical, ragtime, electronic, a pop song, a solo instrument), plus
+two non-music clips (a bird call, a whale call) as an out-of-distribution
+check. These are not MTG-Jamendo tracks and carry no ground-truth tags, so
+this is a qualitative look, not an evaluation.
+
+Communities detected over the 10 clips grouped them by sonic texture rather
+than by genre label: the classical and piano pieces grouped together, the
+three rhythm/beat-driven tracks grouped together, and --- more surprising ---
+the solo instrument grouped with the two non-music clips, all three being
+sparse, sustained, and tonal rather than musically related. This fits the
+project's goal of sonic rather than genre similarity, though it means
+detected communities will not always match genre intuition.
+
+Two findings temper this. First, every pairwise similarity among the 10 real
+clips fell in a narrower range than even our synthetic tone check suggested,
+so the community structure in Figure~\ref{fig:real} is only visible because
+its color scale is zoomed to the top few percentage points. Second, text
+queries --- plain or using CLAP's recommended prompt template --- produced
+almost no separation between clips, regardless of what the query asked for;
+text-based search is not yet working at this scale. On a brighter note,
+looking at one real song's segments against each other (rather than against
+another song) shows a visibly distinct stretch partway through the track,
+suggesting the encoder does pick up on real section structure (e.g.\ a
+bridge) even while overall similarity scores stay compressed.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.48\textwidth]{examples/selfsim_fishin.png}
+  \hfill
+  \includegraphics[width=0.48\textwidth]{examples/real_communities_heatmap.png}
+  \caption{Left: a real song's segments compared against each other, showing
+  a distinct section partway through. Right: similarity among the 10 real
+  clips, reordered by detected community; note the narrow color scale.}
+  \label{fig:real}
+\end{figure}
+
 \section{Limitations}
 
-All of the above are mechanism checks on synthetic data, not a measurement of
-retrieval quality on real music. No audio dataset has been downloaded or
-embedded yet. The immediate next step is to embed a sample of real tracks
-(from MTG-Jamendo) and evaluate retrieval against their genre/mood/instrument
-tags, which will give the first real quantitative result.
+Everything above is a mechanism check, not a measurement of retrieval
+quality on real music: the synthetic checks use data with a known right
+answer, and the real-audio check uses untagged clips with no ground truth.
+No tagged dataset has been downloaded or embedded. The immediate next step
+is to embed a sample of real, tagged tracks (from MTG-Jamendo) and evaluate
+retrieval against their genre/mood/instrument tags, which will give the
+first real quantitative result.
 
 \end{document}

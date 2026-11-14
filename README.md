@@ -145,6 +145,49 @@ section. On real (non-synthetic) audio, remember CLAP's cosines sit in a narrow
 high band, so segment-level scores separate less dramatically than this
 controlled demo; rank order remains the signal.
 
+## Real-audio smoke test
+
+Everything above can be exercised on synthetic data. `scripts/real_audio_test.py`
+runs the **real** pipeline on **real, licensed audio** for the first time: 10
+short clips from librosa's bundled example corpus (classical, ragtime,
+electronic, a pop song, solo trumpet, plus two non-music clips — bird call,
+whale song — as an out-of-distribution check), embedded with the real CLAP
+model. These aren't MTG-Jamendo tracks and have no ground-truth tags, so this
+is a qualitative check, not a quantitative evaluation.
+
+```bash
+pip install -e .[viz]          # + librosa/soundfile from the base install
+python scripts/real_audio_test.py
+```
+
+Findings so far:
+
+- **Communities form by sonic texture, not genre label.** All three classical
+  pieces and a ragtime piano track grouped together (acoustic/melodic); solo
+  trumpet grouped with the bird call and whale song (sparse, sustained, tonal
+  — not musically related, but texturally similar); the three rhythm/beat-
+  driven tracks grouped together. This is consistent with the project's goal
+  of sonic rather than genre similarity, though it means "communities" won't
+  always match genre intuition.
+- **Real audio is more anisotropic than the synthetic check suggested.** Every
+  pairwise cosine among the 10 real clips fell in **0.948–1.000** — a far
+  narrower band than even the synthetic-tone check in `clap_smoke.py`. The
+  community heatmap below only shows structure because its color scale
+  auto-zooms to the top couple of percentage points.
+- **Text queries did not work at this scale/prompt style.** Plain prompts and
+  CLAP's recommended `"This is a sound of ..."` template both produced nearly
+  flat, uninformative audio-similarity scores (~0.007–0.009, barely
+  distinguishable) across all 10 clips, regardless of the prompt's content.
+- **Segment self-similarity reveals real structure.** Even inside the narrow
+  cosine band, a real 133s song's self-similarity matrix shows a visibly
+  different, lower-similarity stretch of segments roughly two-thirds through
+  the track (plausibly a bridge or quiet section), standing out against an
+  otherwise more self-consistent track.
+
+| Self-similarity of a real song | Community heatmap (10 real clips) |
+| --- | --- |
+| ![fishin](docs/examples/selfsim_fishin.png) | ![heatmap](docs/examples/real_communities_heatmap.png) |
+
 ## Tests
 
 ```bash
