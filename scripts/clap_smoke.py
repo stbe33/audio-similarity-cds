@@ -66,8 +66,8 @@ def main() -> int:
     for i, n in enumerate(names):
         print(f"{n[:10]:>11} " + "".join(f"{sim[i, j]:>12.3f}" for j in range(len(names))))
 
-    print("\nnote: CLAP cosines sit in a narrow high band (anisotropy) — rank order "
-          "is the signal, not the absolute value.")
+    print("\nnote: inspect the cosine distribution; rank order "
+          "is useful, and absolute thresholds need separate validation.")
     return 0
 
 

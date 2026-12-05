@@ -1,55 +1,39 @@
 # Project status — December 5, 2026
 
-Current run: checkpoint diagnosis completed; the exact 1,000-track sample is verified and embedding is in progress. See [BASELINE_RUNBOOK.md](BASELINE_RUNBOOK.md) for reproducible commands.
+The baseline is quantitatively validated on 1,000 real tagged tracks. Human listening validation remains pending, so milestone 1 is not yet fully complete.
 
-The music checkpoint was found to collapse unrelated inputs; the baseline now uses pinned laion/larger_clap_general with isolated caches. The historical 42-track numbers below are retained as a record, not evidence for the new checkpoint.
+## Current results
 
-Milestone 1 is implemented but not yet validated at the planned 1–2k-track scale.
-The first tagged retrieval pilot now runs end to end locally.
+The sample contains 62.58 hours of full audio, 699 artists and 79 primary genre strata. It was selected with seed 42 from 1,128 genre-tagged tracks in two official shards. All selected audio files match official per-track SHA-256 checksums. All 1,000 indexed vectors are finite, 512-dimensional and unit-normalized.
 
-## Current larger run
+With same-artist candidates excluded, overall precision@10 is **0.565** (95% artist-cluster interval **0.545–0.585**) versus random **0.231**. Genre precision is **0.496** versus random **0.177**. Shared tags are the proxy for retrieval quality, not a human sonic judgment.
 
-- Selected 1,000 genre-tagged tracks from 1,128 eligible tracks across official shards 00 and 50 (seed 42). Exact provenance is recorded locally in data/sample-1000-manifest.json.
-- Shard 50 matches the official archive hash and all 554 member hashes. Shard 00 retains a container checksum discrepancy, but all 586 official members are present and individually checksum-verified. The preparation tool requires explicit complete-member verification for this alternative and records the discrepancy.
-- A 332-track intermediate check with the general checkpoint gave overall precision@10 0.530 versus random 0.231. This is a progress check, not the final evaluation.
-- Added song/max/chamfer comparisons, paired query and artist-cluster bootstrap intervals, different-artist candidate filtering, and a blind human listening worksheet generator.
-- 64 tests pass. Full-scale results and human ratings are still pending.
+Segment-max lowers genre precision. Segment-chamfer has **no clear overall gain** over song cosine: paired overall delta +0.002, interval −0.005 to +0.009. Its mood/theme gain is +0.009, interval +0.002 to +0.016; this is an exploratory category result. Keep song cosine as the default while collecting listening evidence.
 
-## Earlier pilot session
+The fixed 12-genre text check gives macro precision@10 **0.517** for plain prompts and **0.508** for templated prompts, versus expected random **0.079**. This supports useful genre text retrieval with the replacement checkpoint; it is not a free-form text-search benchmark.
 
-- Synced local main to GitHub before starting; created a local Python 3.12 virtual environment with development and visualization dependencies.
-- Fixed metadata downloading: GitHub raw serves the upstream autotagging.tsv symlink as a filename. Follow bounded, same-directory TSV links and reject malformed responses before replacing the destination. Metadata now contains 55,609 tracks.
-- Fixed current Transformers CLAP API compatibility: use audio= and read pooler_output from structured feature outputs, while retaining legacy tensor support.
-- Re-ran the 10-clip real-audio demonstration successfully. Text queries remain weak and uninformative; the compatibility fixes do not resolve that model-quality issue.
-- Embedded and evaluated 42 tagged MTG-Jamendo tracks. Every clip was verified against official per-track SHA-256 checksums.
-- Validation: 59 tests pass, including downloader regression tests and both CLAP feature-output formats; git diff --check passes.
+- [Full results, uncertainty intervals, provenance and figure](results/baseline-1000/README.md)
+- [Reproduction commands](BASELINE_RUNBOOK.md)
+- [Checkpoint diagnosis](results/checkpoint-diagnosis/README.md)
 
-## Pilot results and limitations
+## What changed
 
-At k=10, genre precision is 0.208 versus random 0.127; overall precision is 0.260 versus random 0.186. Instrument Jaccard is below random (0.048 versus 0.051). Full reports, exact track IDs and the installed dependency snapshot are in results/pilot-42*.
+The old laion/larger_clap_music checkpoint produced nearly identical embeddings for unrelated inputs on both CPU and MPS. The baseline now uses **laion/larger_clap_general**, pinned to revision ada0c23a36c4e8582805bb38fec3905903f18b41. Separate caches and cache signatures prevent mixing checkpoint, revision, source-file or segmentation settings. Historical pilot reports remain in results/pilot-42* and are not the current baseline.
 
-This is a convenience sample from the available prefix of raw_30s_audio-low-00.tar, not a genre-balanced or representative dataset. Only 40 queries have genre tags, 17 instrument tags and 13 mood tags. There are no uncertainty estimates and no listening validation yet. These results do not establish milestone completion or segment reranking gains.
+The repository now includes bounded resumable shard acquisition, checksum-based sample preparation, comparison of song/max/chamfer retrieval, paired query and artist-cluster bootstrap intervals, same-artist exclusion, fixed text-prompt evaluation, and a blind listening worksheet generator. **64 tests pass**, including cache invalidation, range resumption, metadata-link resolution, output compatibility, artist exclusion and complete-member integrity checks.
 
-Source: https://github.com/MTG/mtg-jamendo-dataset/tree/master/data/download
-The official downloader specifies the CDN layout. Used raw_30s/audio-low/raw_30s_audio-low-00.tar from https://cdn.freesound.org/mtg-jamendo/ . Low-quality archive names end in .low.mp3; extracted clips were renamed to .mp3 to match metadata paths. Checked against raw_30s_audio-low_sha256_tracks.txt. The full archive transfer was stopped after the pilot; the local archive is partial and must not be treated as verified.
+## Data integrity and scope
 
-## Reproduce on this checkout
+Shard 50 matches the official archive hash and all 554 member hashes. Shard 00 retains a container hash discrepancy; its complete set of 586 official audio members is present and every member matches its official hash. The manifest records both observed and expected container hashes. The preparation tool rejects container mismatches by default; its explicit complete-member verification alternative requires all expected members and all member hashes to match. We have not established the cause of the container discrepancy.
 
-Audio, model weights, metadata and embeddings remain gitignored. With the local environment and pilot files present:
+Decoded durations range from about 30 to 1,724 seconds, with a median of 211 seconds. The raw_30s release name was initially misinterpreted as fixed 30-second excerpts; all embeddings actually use the full supplied audio. Documentation and the manifest have been corrected.
 
-```bash
-source .venv/bin/activate
-export HF_HOME="$PWD/data/huggingface"
-audio-sim info
-audio-sim embed
-audio-sim evaluate --k 10
-MPLCONFIGDIR=/tmp/audio-sim-mpl python scripts/real_audio_test.py
-pytest -q
-```
+The fixed two-shard sample is not representative of the entire music catalog. Bootstrap intervals describe this corpus. Genre tags cover 1,000 queries, instrument tags 466, and mood/theme tags 333.
 
-## Next work
+## Remaining work
 
-1. Acquire a reproducible, bounded set of complete official shards, verify checksums, and sample approximately 1–2k tagged tracks across shards. Account for .low.mp3 filenames and decoded durations explicitly.
-2. Investigate compressed audio similarities and ineffective text retrieval before committing to larger embedding runs; compare processor/model configuration and known reference outputs.
-3. Evaluate song-level retrieval with uncertainty estimates and listening checks. Compare segment reranking on the same queries.
-4. Only after baseline validation, compare a second encoder (M2), then broaden pooling/fusion experiments and scale.
+1. Complete human listening ratings using the generated local worksheet at embeddings/general/listening-review.html. It contains 12 varied queries with randomized method order and excludes same-artist matches. No ratings have been supplied or inferred.
+2. Use listening findings to decide whether mood-focused chamfer reranking is useful. Preserve song cosine as the baseline.
+3. After that validation, proceed to M2: compare a second encoder on exactly the same recorded sample and evaluation protocol.
+
+Code, manifests, results and reproduction instructions are committed. Audio, model weights and embedding caches stay local under gitignored data/ and embeddings/.

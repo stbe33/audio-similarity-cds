@@ -11,11 +11,25 @@ Fetching real audio clips (librosa example corpus, first run downloads)...
   humpback       64.8s  [non-music (whale song)]
 
 Loading laion/larger_clap_general...
-Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4113.68it/s]
-Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 12754.79it/s]
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4160.19it/s]
+
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 555/555 [00:00<00:00, 13413.54it/s]
 Embedding 10 real tracks (segment -> CLAP -> mean-pool)...
-embed[clap]:   0%|          | 0/10 [00:00<?, ?it/s]embed[clap]:  10%|█         | 1/10 [00:00<00:04,  1.99it/s]embed[clap]:  20%|██        | 2/10 [00:01<00:05,  1.59it/s]embed[clap]:  30%|███       | 3/10 [00:01<00:03,  2.06it/s]embed[clap]:  40%|████      | 4/10 [00:01<00:02,  2.12it/s]embed[clap]:  60%|██████    | 6/10 [00:02<00:01,  3.56it/s]embed[clap]:  70%|███████   | 7/10 [00:02<00:00,  3.27it/s]embed[clap]:  80%|████████  | 8/10 [00:03<00:00,  2.22it/s]embed[clap]: 100%|██████████| 10/10 [00:03<00:00,  2.96it/s]embed[clap]: 100%|██████████| 10/10 [00:03<00:00,  2.63it/s]
-Saved 10 song vectors (dim=512) -> /Users/thaikoehnle/Desktop/audio-similarity-cds/embeddings/real_demo/real_index.npz
+
+embed[clap]:   0%|          | 0/10 [00:00<?, ?it/s]
+embed[clap]:  10%|█         | 1/10 [00:00<00:04,  1.96it/s]
+embed[clap]:  20%|██        | 2/10 [00:01<00:05,  1.56it/s]
+embed[clap]:  30%|███       | 3/10 [00:01<00:03,  2.09it/s]
+embed[clap]:  40%|████      | 4/10 [00:01<00:02,  2.15it/s]
+embed[clap]:  60%|██████    | 6/10 [00:02<00:01,  3.55it/s]
+embed[clap]:  70%|███████   | 7/10 [00:02<00:00,  3.29it/s]
+embed[clap]:  80%|████████  | 8/10 [00:03<00:00,  2.24it/s]
+embed[clap]: 100%|██████████| 10/10 [00:03<00:00,  2.96it/s]
+embed[clap]: 100%|██████████| 10/10 [00:03<00:00,  2.64it/s]
+Saved 10 song vectors (dim=512) -> embeddings/general/real_demo/real_index.npz
 
 --- Nearest real-audio neighbor per track (song-level cosine) ---
   brahms       [classical/orchestral    ] -> nutcracker   [classical/orchestral    ] cos=0.857
@@ -60,4 +74,4 @@ Communities over 10 real tracks: 4 found (modularity=0.321)
   C2 (n=2): sweetwaltz[classical/orchestral], vibeace[electronic/funk]
   C3 (n=2): robin[non-music (bird call)], humpback[non-music (whale song)]
 
-Figures written under: /Users/thaikoehnle/Desktop/audio-similarity-cds/embeddings/real_demo
+Figures written under: embeddings/general/real_demo

@@ -1,0 +1,1450 @@
+{
+  "checkpoint": "laion/larger_clap_general",
+  "revision": "ada0c23a36c4e8582805bb38fec3905903f18b41",
+  "n_tracks": 1000,
+  "genres": [
+    "classical",
+    "jazz",
+    "electronic",
+    "rock",
+    "pop",
+    "hiphop",
+    "metal",
+    "ambient",
+    "blues",
+    "reggae",
+    "country",
+    "folk"
+  ],
+  "summary": {
+    "{} music": {
+      "n_prompts": 12,
+      "macro_precision_at_10": 0.5166666666666667,
+      "macro_expected_random_precision": 0.07891666666666668
+    },
+    "This is a recording of {} music.": {
+      "n_prompts": 12,
+      "macro_precision_at_10": 0.5083333333333333,
+      "macro_expected_random_precision": 0.07891666666666668
+    }
+  },
+  "queries": [
+    {
+      "prompt": "classical music",
+      "target_tag": "genre---classical",
+      "relevant_tracks": 94,
+      "precision_at_10": 0.5,
+      "expected_random_precision": 0.094,
+      "top10": [
+        {
+          "id": "893500",
+          "cosine": 0.4871222972869873,
+          "has_target_tag": false
+        },
+        {
+          "id": "291000",
+          "cosine": 0.47176361083984375,
+          "has_target_tag": true
+        },
+        {
+          "id": "153600",
+          "cosine": 0.4672173857688904,
+          "has_target_tag": true
+        },
+        {
+          "id": "431500",
+          "cosine": 0.4495173990726471,
+          "has_target_tag": true
+        },
+        {
+          "id": "1226800",
+          "cosine": 0.4482000470161438,
+          "has_target_tag": false
+        },
+        {
+          "id": "1163000",
+          "cosine": 0.44616997241973877,
+          "has_target_tag": false
+        },
+        {
+          "id": "633200",
+          "cosine": 0.44327783584594727,
+          "has_target_tag": true
+        },
+        {
+          "id": "1074750",
+          "cosine": 0.43828606605529785,
+          "has_target_tag": false
+        },
+        {
+          "id": "36700",
+          "cosine": 0.4334779977798462,
+          "has_target_tag": true
+        },
+        {
+          "id": "1266900",
+          "cosine": 0.4334390163421631,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "jazz music",
+      "target_tag": "genre---jazz",
+      "relevant_tracks": 45,
+      "precision_at_10": 1.0,
+      "expected_random_precision": 0.045,
+      "top10": [
+        {
+          "id": "1103550",
+          "cosine": 0.5387585163116455,
+          "has_target_tag": true
+        },
+        {
+          "id": "74000",
+          "cosine": 0.5056577920913696,
+          "has_target_tag": true
+        },
+        {
+          "id": "1114150",
+          "cosine": 0.5026260018348694,
+          "has_target_tag": true
+        },
+        {
+          "id": "1380650",
+          "cosine": 0.49797531962394714,
+          "has_target_tag": true
+        },
+        {
+          "id": "1126700",
+          "cosine": 0.49454718828201294,
+          "has_target_tag": true
+        },
+        {
+          "id": "1115400",
+          "cosine": 0.4734461307525635,
+          "has_target_tag": true
+        },
+        {
+          "id": "1098500",
+          "cosine": 0.4728117883205414,
+          "has_target_tag": true
+        },
+        {
+          "id": "1071300",
+          "cosine": 0.468654990196228,
+          "has_target_tag": true
+        },
+        {
+          "id": "1369650",
+          "cosine": 0.43541455268859863,
+          "has_target_tag": true
+        },
+        {
+          "id": "1060600",
+          "cosine": 0.4298604726791382,
+          "has_target_tag": true
+        }
+      ]
+    },
+    {
+      "prompt": "electronic music",
+      "target_tag": "genre---electronic",
+      "relevant_tracks": 235,
+      "precision_at_10": 0.5,
+      "expected_random_precision": 0.235,
+      "top10": [
+        {
+          "id": "1218700",
+          "cosine": 0.4532901644706726,
+          "has_target_tag": false
+        },
+        {
+          "id": "1337250",
+          "cosine": 0.45324617624282837,
+          "has_target_tag": true
+        },
+        {
+          "id": "1032850",
+          "cosine": 0.4478745758533478,
+          "has_target_tag": false
+        },
+        {
+          "id": "1394400",
+          "cosine": 0.4460717439651489,
+          "has_target_tag": false
+        },
+        {
+          "id": "490250",
+          "cosine": 0.4390322268009186,
+          "has_target_tag": true
+        },
+        {
+          "id": "1168550",
+          "cosine": 0.42577406764030457,
+          "has_target_tag": true
+        },
+        {
+          "id": "433300",
+          "cosine": 0.42517831921577454,
+          "has_target_tag": false
+        },
+        {
+          "id": "1114500",
+          "cosine": 0.4238375425338745,
+          "has_target_tag": true
+        },
+        {
+          "id": "1195350",
+          "cosine": 0.4219760000705719,
+          "has_target_tag": false
+        },
+        {
+          "id": "126050",
+          "cosine": 0.42152878642082214,
+          "has_target_tag": true
+        }
+      ]
+    },
+    {
+      "prompt": "rock music",
+      "target_tag": "genre---rock",
+      "relevant_tracks": 141,
+      "precision_at_10": 0.8,
+      "expected_random_precision": 0.141,
+      "top10": [
+        {
+          "id": "1124800",
+          "cosine": 0.47999289631843567,
+          "has_target_tag": true
+        },
+        {
+          "id": "604300",
+          "cosine": 0.4793909192085266,
+          "has_target_tag": true
+        },
+        {
+          "id": "1131100",
+          "cosine": 0.4774921238422394,
+          "has_target_tag": true
+        },
+        {
+          "id": "16000",
+          "cosine": 0.47229114174842834,
+          "has_target_tag": true
+        },
+        {
+          "id": "1392650",
+          "cosine": 0.47066646814346313,
+          "has_target_tag": true
+        },
+        {
+          "id": "973500",
+          "cosine": 0.47013548016548157,
+          "has_target_tag": false
+        },
+        {
+          "id": "474700",
+          "cosine": 0.46582749485969543,
+          "has_target_tag": true
+        },
+        {
+          "id": "47050",
+          "cosine": 0.4642488360404968,
+          "has_target_tag": true
+        },
+        {
+          "id": "264050",
+          "cosine": 0.4619055390357971,
+          "has_target_tag": false
+        },
+        {
+          "id": "1100",
+          "cosine": 0.4612521827220917,
+          "has_target_tag": true
+        }
+      ]
+    },
+    {
+      "prompt": "pop music",
+      "target_tag": "genre---pop",
+      "relevant_tracks": 148,
+      "precision_at_10": 0.5,
+      "expected_random_precision": 0.148,
+      "top10": [
+        {
+          "id": "1103000",
+          "cosine": 0.4564403295516968,
+          "has_target_tag": true
+        },
+        {
+          "id": "506100",
+          "cosine": 0.4319353699684143,
+          "has_target_tag": false
+        },
+        {
+          "id": "1139450",
+          "cosine": 0.4234759509563446,
+          "has_target_tag": true
+        },
+        {
+          "id": "499050",
+          "cosine": 0.38849395513534546,
+          "has_target_tag": false
+        },
+        {
+          "id": "1250050",
+          "cosine": 0.38742122054100037,
+          "has_target_tag": true
+        },
+        {
+          "id": "1319500",
+          "cosine": 0.3866976499557495,
+          "has_target_tag": true
+        },
+        {
+          "id": "1157600",
+          "cosine": 0.38566216826438904,
+          "has_target_tag": false
+        },
+        {
+          "id": "769000",
+          "cosine": 0.3801574110984802,
+          "has_target_tag": true
+        },
+        {
+          "id": "886650",
+          "cosine": 0.37872183322906494,
+          "has_target_tag": false
+        },
+        {
+          "id": "553250",
+          "cosine": 0.37704893946647644,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "hiphop music",
+      "target_tag": "genre---hiphop",
+      "relevant_tracks": 56,
+      "precision_at_10": 0.9,
+      "expected_random_precision": 0.056,
+      "top10": [
+        {
+          "id": "1185650",
+          "cosine": 0.4079109728336334,
+          "has_target_tag": true
+        },
+        {
+          "id": "1043250",
+          "cosine": 0.36577367782592773,
+          "has_target_tag": false
+        },
+        {
+          "id": "1343400",
+          "cosine": 0.36433589458465576,
+          "has_target_tag": true
+        },
+        {
+          "id": "1115100",
+          "cosine": 0.35813021659851074,
+          "has_target_tag": true
+        },
+        {
+          "id": "899850",
+          "cosine": 0.34509140253067017,
+          "has_target_tag": true
+        },
+        {
+          "id": "1225500",
+          "cosine": 0.34375059604644775,
+          "has_target_tag": true
+        },
+        {
+          "id": "1236300",
+          "cosine": 0.33727213740348816,
+          "has_target_tag": true
+        },
+        {
+          "id": "1215850",
+          "cosine": 0.3367500603199005,
+          "has_target_tag": true
+        },
+        {
+          "id": "1157600",
+          "cosine": 0.33623990416526794,
+          "has_target_tag": true
+        },
+        {
+          "id": "553250",
+          "cosine": 0.3348325192928314,
+          "has_target_tag": true
+        }
+      ]
+    },
+    {
+      "prompt": "metal music",
+      "target_tag": "genre---metal",
+      "relevant_tracks": 23,
+      "precision_at_10": 0.4,
+      "expected_random_precision": 0.023,
+      "top10": [
+        {
+          "id": "474700",
+          "cosine": 0.4856533110141754,
+          "has_target_tag": true
+        },
+        {
+          "id": "1340000",
+          "cosine": 0.47143620252609253,
+          "has_target_tag": false
+        },
+        {
+          "id": "1100",
+          "cosine": 0.45870649814605713,
+          "has_target_tag": false
+        },
+        {
+          "id": "373350",
+          "cosine": 0.45542803406715393,
+          "has_target_tag": true
+        },
+        {
+          "id": "1124800",
+          "cosine": 0.454007089138031,
+          "has_target_tag": false
+        },
+        {
+          "id": "200050",
+          "cosine": 0.4539124667644501,
+          "has_target_tag": true
+        },
+        {
+          "id": "1196900",
+          "cosine": 0.45353367924690247,
+          "has_target_tag": false
+        },
+        {
+          "id": "264050",
+          "cosine": 0.448657363653183,
+          "has_target_tag": true
+        },
+        {
+          "id": "429200",
+          "cosine": 0.4385228753089905,
+          "has_target_tag": false
+        },
+        {
+          "id": "1084350",
+          "cosine": 0.43331393599510193,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "ambient music",
+      "target_tag": "genre---ambient",
+      "relevant_tracks": 89,
+      "precision_at_10": 0.4,
+      "expected_random_precision": 0.089,
+      "top10": [
+        {
+          "id": "1337250",
+          "cosine": 0.4953148066997528,
+          "has_target_tag": false
+        },
+        {
+          "id": "1253050",
+          "cosine": 0.4925444722175598,
+          "has_target_tag": true
+        },
+        {
+          "id": "1337900",
+          "cosine": 0.4746895432472229,
+          "has_target_tag": false
+        },
+        {
+          "id": "1168550",
+          "cosine": 0.47344309091567993,
+          "has_target_tag": true
+        },
+        {
+          "id": "1062600",
+          "cosine": 0.4629664123058319,
+          "has_target_tag": true
+        },
+        {
+          "id": "1321150",
+          "cosine": 0.4593873620033264,
+          "has_target_tag": true
+        },
+        {
+          "id": "1209650",
+          "cosine": 0.44935211539268494,
+          "has_target_tag": false
+        },
+        {
+          "id": "17150",
+          "cosine": 0.4411327838897705,
+          "has_target_tag": false
+        },
+        {
+          "id": "246350",
+          "cosine": 0.440214067697525,
+          "has_target_tag": false
+        },
+        {
+          "id": "1083100",
+          "cosine": 0.4343644976615906,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "blues music",
+      "target_tag": "genre---blues",
+      "relevant_tracks": 29,
+      "precision_at_10": 0.0,
+      "expected_random_precision": 0.029,
+      "top10": [
+        {
+          "id": "1392650",
+          "cosine": 0.463763952255249,
+          "has_target_tag": false
+        },
+        {
+          "id": "1249300",
+          "cosine": 0.4590325653553009,
+          "has_target_tag": false
+        },
+        {
+          "id": "1066800",
+          "cosine": 0.4588380455970764,
+          "has_target_tag": false
+        },
+        {
+          "id": "474700",
+          "cosine": 0.45672160387039185,
+          "has_target_tag": false
+        },
+        {
+          "id": "149450",
+          "cosine": 0.45449918508529663,
+          "has_target_tag": false
+        },
+        {
+          "id": "1044950",
+          "cosine": 0.4520975649356842,
+          "has_target_tag": false
+        },
+        {
+          "id": "1131100",
+          "cosine": 0.4500821530818939,
+          "has_target_tag": false
+        },
+        {
+          "id": "1313450",
+          "cosine": 0.44647857546806335,
+          "has_target_tag": false
+        },
+        {
+          "id": "985000",
+          "cosine": 0.4449908435344696,
+          "has_target_tag": false
+        },
+        {
+          "id": "373350",
+          "cosine": 0.44312146306037903,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "reggae music",
+      "target_tag": "genre---reggae",
+      "relevant_tracks": 24,
+      "precision_at_10": 0.8,
+      "expected_random_precision": 0.024,
+      "top10": [
+        {
+          "id": "1390850",
+          "cosine": 0.4655800461769104,
+          "has_target_tag": true
+        },
+        {
+          "id": "1420600",
+          "cosine": 0.4232301115989685,
+          "has_target_tag": true
+        },
+        {
+          "id": "814950",
+          "cosine": 0.4138834774494171,
+          "has_target_tag": true
+        },
+        {
+          "id": "1075550",
+          "cosine": 0.40987008810043335,
+          "has_target_tag": true
+        },
+        {
+          "id": "1076350",
+          "cosine": 0.4054022431373596,
+          "has_target_tag": true
+        },
+        {
+          "id": "1353350",
+          "cosine": 0.3954741358757019,
+          "has_target_tag": true
+        },
+        {
+          "id": "11100",
+          "cosine": 0.38886550068855286,
+          "has_target_tag": true
+        },
+        {
+          "id": "661550",
+          "cosine": 0.37978723645210266,
+          "has_target_tag": false
+        },
+        {
+          "id": "1191150",
+          "cosine": 0.37045255303382874,
+          "has_target_tag": true
+        },
+        {
+          "id": "967150",
+          "cosine": 0.36781924962997437,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "country music",
+      "target_tag": "genre---country",
+      "relevant_tracks": 6,
+      "precision_at_10": 0.0,
+      "expected_random_precision": 0.006,
+      "top10": [
+        {
+          "id": "1103000",
+          "cosine": 0.3362703323364258,
+          "has_target_tag": false
+        },
+        {
+          "id": "1356500",
+          "cosine": 0.3332306444644928,
+          "has_target_tag": false
+        },
+        {
+          "id": "1311300",
+          "cosine": 0.3228541612625122,
+          "has_target_tag": false
+        },
+        {
+          "id": "80500",
+          "cosine": 0.3183164894580841,
+          "has_target_tag": false
+        },
+        {
+          "id": "1165500",
+          "cosine": 0.3155879080295563,
+          "has_target_tag": false
+        },
+        {
+          "id": "1415800",
+          "cosine": 0.31379303336143494,
+          "has_target_tag": false
+        },
+        {
+          "id": "506100",
+          "cosine": 0.3115762770175934,
+          "has_target_tag": false
+        },
+        {
+          "id": "1043250",
+          "cosine": 0.3109237551689148,
+          "has_target_tag": false
+        },
+        {
+          "id": "1394400",
+          "cosine": 0.30818936228752136,
+          "has_target_tag": false
+        },
+        {
+          "id": "553250",
+          "cosine": 0.3069929778575897,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "folk music",
+      "target_tag": "genre---folk",
+      "relevant_tracks": 57,
+      "precision_at_10": 0.4,
+      "expected_random_precision": 0.057,
+      "top10": [
+        {
+          "id": "1090150",
+          "cosine": 0.46342968940734863,
+          "has_target_tag": false
+        },
+        {
+          "id": "1363600",
+          "cosine": 0.4592720866203308,
+          "has_target_tag": false
+        },
+        {
+          "id": "478350",
+          "cosine": 0.4540199339389801,
+          "has_target_tag": true
+        },
+        {
+          "id": "1223700",
+          "cosine": 0.43835100531578064,
+          "has_target_tag": true
+        },
+        {
+          "id": "1194600",
+          "cosine": 0.43697741627693176,
+          "has_target_tag": false
+        },
+        {
+          "id": "1354100",
+          "cosine": 0.4320830702781677,
+          "has_target_tag": true
+        },
+        {
+          "id": "1159700",
+          "cosine": 0.42267701029777527,
+          "has_target_tag": true
+        },
+        {
+          "id": "1089050",
+          "cosine": 0.4215541481971741,
+          "has_target_tag": false
+        },
+        {
+          "id": "215750",
+          "cosine": 0.421175092458725,
+          "has_target_tag": false
+        },
+        {
+          "id": "366100",
+          "cosine": 0.4210848808288574,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of classical music.",
+      "target_tag": "genre---classical",
+      "relevant_tracks": 94,
+      "precision_at_10": 0.6,
+      "expected_random_precision": 0.094,
+      "top10": [
+        {
+          "id": "431500",
+          "cosine": 0.40989795327186584,
+          "has_target_tag": true
+        },
+        {
+          "id": "1086650",
+          "cosine": 0.3903496563434601,
+          "has_target_tag": true
+        },
+        {
+          "id": "1266900",
+          "cosine": 0.38793423771858215,
+          "has_target_tag": false
+        },
+        {
+          "id": "1194700",
+          "cosine": 0.37522417306900024,
+          "has_target_tag": true
+        },
+        {
+          "id": "9600",
+          "cosine": 0.3354383409023285,
+          "has_target_tag": true
+        },
+        {
+          "id": "153600",
+          "cosine": 0.32518449425697327,
+          "has_target_tag": true
+        },
+        {
+          "id": "431150",
+          "cosine": 0.31720662117004395,
+          "has_target_tag": false
+        },
+        {
+          "id": "1089050",
+          "cosine": 0.31516075134277344,
+          "has_target_tag": false
+        },
+        {
+          "id": "633200",
+          "cosine": 0.31280431151390076,
+          "has_target_tag": true
+        },
+        {
+          "id": "776900",
+          "cosine": 0.3107754588127136,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of jazz music.",
+      "target_tag": "genre---jazz",
+      "relevant_tracks": 45,
+      "precision_at_10": 0.8,
+      "expected_random_precision": 0.045,
+      "top10": [
+        {
+          "id": "1071300",
+          "cosine": 0.4489757716655731,
+          "has_target_tag": true
+        },
+        {
+          "id": "1126700",
+          "cosine": 0.41941413283348083,
+          "has_target_tag": true
+        },
+        {
+          "id": "1075700",
+          "cosine": 0.39045193791389465,
+          "has_target_tag": false
+        },
+        {
+          "id": "1103550",
+          "cosine": 0.3682757616043091,
+          "has_target_tag": true
+        },
+        {
+          "id": "1114150",
+          "cosine": 0.3668781518936157,
+          "has_target_tag": true
+        },
+        {
+          "id": "74000",
+          "cosine": 0.3668683171272278,
+          "has_target_tag": true
+        },
+        {
+          "id": "1115400",
+          "cosine": 0.3441610038280487,
+          "has_target_tag": true
+        },
+        {
+          "id": "1380650",
+          "cosine": 0.3423767685890198,
+          "has_target_tag": true
+        },
+        {
+          "id": "1098500",
+          "cosine": 0.33749327063560486,
+          "has_target_tag": true
+        },
+        {
+          "id": "1170600",
+          "cosine": 0.33690184354782104,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of electronic music.",
+      "target_tag": "genre---electronic",
+      "relevant_tracks": 235,
+      "precision_at_10": 0.9,
+      "expected_random_precision": 0.235,
+      "top10": [
+        {
+          "id": "211750",
+          "cosine": 0.33984750509262085,
+          "has_target_tag": true
+        },
+        {
+          "id": "1349100",
+          "cosine": 0.3262629508972168,
+          "has_target_tag": true
+        },
+        {
+          "id": "1056750",
+          "cosine": 0.3241763710975647,
+          "has_target_tag": true
+        },
+        {
+          "id": "1168500",
+          "cosine": 0.32356011867523193,
+          "has_target_tag": true
+        },
+        {
+          "id": "1335500",
+          "cosine": 0.3129507601261139,
+          "has_target_tag": true
+        },
+        {
+          "id": "572350",
+          "cosine": 0.3083321154117584,
+          "has_target_tag": true
+        },
+        {
+          "id": "1125650",
+          "cosine": 0.3016543984413147,
+          "has_target_tag": true
+        },
+        {
+          "id": "6150",
+          "cosine": 0.29521623253822327,
+          "has_target_tag": true
+        },
+        {
+          "id": "1147150",
+          "cosine": 0.2860786020755768,
+          "has_target_tag": true
+        },
+        {
+          "id": "419800",
+          "cosine": 0.27904748916625977,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of rock music.",
+      "target_tag": "genre---rock",
+      "relevant_tracks": 141,
+      "precision_at_10": 0.9,
+      "expected_random_precision": 0.141,
+      "top10": [
+        {
+          "id": "133600",
+          "cosine": 0.43454208970069885,
+          "has_target_tag": true
+        },
+        {
+          "id": "1303000",
+          "cosine": 0.4292413890361786,
+          "has_target_tag": true
+        },
+        {
+          "id": "208300",
+          "cosine": 0.42416390776634216,
+          "has_target_tag": true
+        },
+        {
+          "id": "1189900",
+          "cosine": 0.4093402326107025,
+          "has_target_tag": true
+        },
+        {
+          "id": "1009700",
+          "cosine": 0.4039975702762604,
+          "has_target_tag": true
+        },
+        {
+          "id": "1164250",
+          "cosine": 0.39612874388694763,
+          "has_target_tag": true
+        },
+        {
+          "id": "1352700",
+          "cosine": 0.39405763149261475,
+          "has_target_tag": false
+        },
+        {
+          "id": "221750",
+          "cosine": 0.39244958758354187,
+          "has_target_tag": true
+        },
+        {
+          "id": "1317900",
+          "cosine": 0.39216744899749756,
+          "has_target_tag": true
+        },
+        {
+          "id": "1294750",
+          "cosine": 0.3874332904815674,
+          "has_target_tag": true
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of pop music.",
+      "target_tag": "genre---pop",
+      "relevant_tracks": 148,
+      "precision_at_10": 0.7,
+      "expected_random_precision": 0.148,
+      "top10": [
+        {
+          "id": "1372200",
+          "cosine": 0.45984557271003723,
+          "has_target_tag": false
+        },
+        {
+          "id": "1223150",
+          "cosine": 0.4045332968235016,
+          "has_target_tag": true
+        },
+        {
+          "id": "74750",
+          "cosine": 0.40065571665763855,
+          "has_target_tag": true
+        },
+        {
+          "id": "1319500",
+          "cosine": 0.39208149909973145,
+          "has_target_tag": true
+        },
+        {
+          "id": "769000",
+          "cosine": 0.3854675590991974,
+          "has_target_tag": true
+        },
+        {
+          "id": "1231350",
+          "cosine": 0.3835814595222473,
+          "has_target_tag": true
+        },
+        {
+          "id": "604300",
+          "cosine": 0.37878844141960144,
+          "has_target_tag": true
+        },
+        {
+          "id": "1045250",
+          "cosine": 0.3785730302333832,
+          "has_target_tag": false
+        },
+        {
+          "id": "307100",
+          "cosine": 0.37214991450309753,
+          "has_target_tag": true
+        },
+        {
+          "id": "1054100",
+          "cosine": 0.3701626658439636,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of hiphop music.",
+      "target_tag": "genre---hiphop",
+      "relevant_tracks": 56,
+      "precision_at_10": 0.2,
+      "expected_random_precision": 0.056,
+      "top10": [
+        {
+          "id": "419800",
+          "cosine": 0.36923766136169434,
+          "has_target_tag": false
+        },
+        {
+          "id": "1400150",
+          "cosine": 0.3591865003108978,
+          "has_target_tag": false
+        },
+        {
+          "id": "72950",
+          "cosine": 0.3518364429473877,
+          "has_target_tag": false
+        },
+        {
+          "id": "1394400",
+          "cosine": 0.34835657477378845,
+          "has_target_tag": false
+        },
+        {
+          "id": "1165500",
+          "cosine": 0.34513169527053833,
+          "has_target_tag": true
+        },
+        {
+          "id": "40250",
+          "cosine": 0.3425014615058899,
+          "has_target_tag": false
+        },
+        {
+          "id": "1335500",
+          "cosine": 0.3410035967826843,
+          "has_target_tag": false
+        },
+        {
+          "id": "719800",
+          "cosine": 0.339770644903183,
+          "has_target_tag": false
+        },
+        {
+          "id": "82800",
+          "cosine": 0.3344587981700897,
+          "has_target_tag": false
+        },
+        {
+          "id": "585150",
+          "cosine": 0.32966652512550354,
+          "has_target_tag": true
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of metal music.",
+      "target_tag": "genre---metal",
+      "relevant_tracks": 23,
+      "precision_at_10": 0.3,
+      "expected_random_precision": 0.023,
+      "top10": [
+        {
+          "id": "1339250",
+          "cosine": 0.3409322500228882,
+          "has_target_tag": false
+        },
+        {
+          "id": "1190000",
+          "cosine": 0.3188183903694153,
+          "has_target_tag": false
+        },
+        {
+          "id": "221750",
+          "cosine": 0.3097391724586487,
+          "has_target_tag": false
+        },
+        {
+          "id": "94750",
+          "cosine": 0.30842968821525574,
+          "has_target_tag": false
+        },
+        {
+          "id": "1374950",
+          "cosine": 0.30335262417793274,
+          "has_target_tag": true
+        },
+        {
+          "id": "1100200",
+          "cosine": 0.29595619440078735,
+          "has_target_tag": false
+        },
+        {
+          "id": "474700",
+          "cosine": 0.28399941325187683,
+          "has_target_tag": true
+        },
+        {
+          "id": "429550",
+          "cosine": 0.2765796482563019,
+          "has_target_tag": false
+        },
+        {
+          "id": "1196900",
+          "cosine": 0.2735710144042969,
+          "has_target_tag": false
+        },
+        {
+          "id": "39100",
+          "cosine": 0.27350303530693054,
+          "has_target_tag": true
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of ambient music.",
+      "target_tag": "genre---ambient",
+      "relevant_tracks": 89,
+      "precision_at_10": 0.5,
+      "expected_random_precision": 0.089,
+      "top10": [
+        {
+          "id": "433600",
+          "cosine": 0.4082448184490204,
+          "has_target_tag": false
+        },
+        {
+          "id": "44950",
+          "cosine": 0.3945750594139099,
+          "has_target_tag": false
+        },
+        {
+          "id": "1385300",
+          "cosine": 0.37743017077445984,
+          "has_target_tag": true
+        },
+        {
+          "id": "1339700",
+          "cosine": 0.3761191964149475,
+          "has_target_tag": true
+        },
+        {
+          "id": "665850",
+          "cosine": 0.37398648262023926,
+          "has_target_tag": false
+        },
+        {
+          "id": "1159150",
+          "cosine": 0.3733266294002533,
+          "has_target_tag": true
+        },
+        {
+          "id": "587000",
+          "cosine": 0.37247398495674133,
+          "has_target_tag": false
+        },
+        {
+          "id": "1321150",
+          "cosine": 0.3719368577003479,
+          "has_target_tag": true
+        },
+        {
+          "id": "1393000",
+          "cosine": 0.36787012219429016,
+          "has_target_tag": true
+        },
+        {
+          "id": "1400800",
+          "cosine": 0.3618753254413605,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of blues music.",
+      "target_tag": "genre---blues",
+      "relevant_tracks": 29,
+      "precision_at_10": 0.4,
+      "expected_random_precision": 0.029,
+      "top10": [
+        {
+          "id": "1093650",
+          "cosine": 0.31017786264419556,
+          "has_target_tag": false
+        },
+        {
+          "id": "1277800",
+          "cosine": 0.28827381134033203,
+          "has_target_tag": true
+        },
+        {
+          "id": "24850",
+          "cosine": 0.27152830362319946,
+          "has_target_tag": false
+        },
+        {
+          "id": "1071300",
+          "cosine": 0.2659102976322174,
+          "has_target_tag": false
+        },
+        {
+          "id": "537850",
+          "cosine": 0.26525449752807617,
+          "has_target_tag": true
+        },
+        {
+          "id": "1274300",
+          "cosine": 0.26204001903533936,
+          "has_target_tag": true
+        },
+        {
+          "id": "86200",
+          "cosine": 0.2593061923980713,
+          "has_target_tag": true
+        },
+        {
+          "id": "1164250",
+          "cosine": 0.2579447627067566,
+          "has_target_tag": false
+        },
+        {
+          "id": "1190000",
+          "cosine": 0.2547697424888611,
+          "has_target_tag": false
+        },
+        {
+          "id": "1129650",
+          "cosine": 0.2515541911125183,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of reggae music.",
+      "target_tag": "genre---reggae",
+      "relevant_tracks": 24,
+      "precision_at_10": 0.6,
+      "expected_random_precision": 0.024,
+      "top10": [
+        {
+          "id": "1390850",
+          "cosine": 0.404937207698822,
+          "has_target_tag": true
+        },
+        {
+          "id": "1420600",
+          "cosine": 0.4033885896205902,
+          "has_target_tag": true
+        },
+        {
+          "id": "1353350",
+          "cosine": 0.39218869805336,
+          "has_target_tag": true
+        },
+        {
+          "id": "814950",
+          "cosine": 0.37292978167533875,
+          "has_target_tag": true
+        },
+        {
+          "id": "11100",
+          "cosine": 0.37197786569595337,
+          "has_target_tag": true
+        },
+        {
+          "id": "1076350",
+          "cosine": 0.37089619040489197,
+          "has_target_tag": true
+        },
+        {
+          "id": "192150",
+          "cosine": 0.36387479305267334,
+          "has_target_tag": false
+        },
+        {
+          "id": "1404900",
+          "cosine": 0.3591092526912689,
+          "has_target_tag": false
+        },
+        {
+          "id": "967150",
+          "cosine": 0.3443855345249176,
+          "has_target_tag": false
+        },
+        {
+          "id": "719800",
+          "cosine": 0.3437938690185547,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of country music.",
+      "target_tag": "genre---country",
+      "relevant_tracks": 6,
+      "precision_at_10": 0.1,
+      "expected_random_precision": 0.006,
+      "top10": [
+        {
+          "id": "1329450",
+          "cosine": 0.3495575785636902,
+          "has_target_tag": false
+        },
+        {
+          "id": "1089050",
+          "cosine": 0.3420620858669281,
+          "has_target_tag": false
+        },
+        {
+          "id": "776900",
+          "cosine": 0.3232218325138092,
+          "has_target_tag": false
+        },
+        {
+          "id": "170000",
+          "cosine": 0.3213813900947571,
+          "has_target_tag": false
+        },
+        {
+          "id": "1354150",
+          "cosine": 0.3170512616634369,
+          "has_target_tag": false
+        },
+        {
+          "id": "823350",
+          "cosine": 0.3148643374443054,
+          "has_target_tag": false
+        },
+        {
+          "id": "117550",
+          "cosine": 0.31192493438720703,
+          "has_target_tag": false
+        },
+        {
+          "id": "1354100",
+          "cosine": 0.30372047424316406,
+          "has_target_tag": true
+        },
+        {
+          "id": "82800",
+          "cosine": 0.30083534121513367,
+          "has_target_tag": false
+        },
+        {
+          "id": "1347950",
+          "cosine": 0.2988072335720062,
+          "has_target_tag": false
+        }
+      ]
+    },
+    {
+      "prompt": "This is a recording of folk music.",
+      "target_tag": "genre---folk",
+      "relevant_tracks": 57,
+      "precision_at_10": 0.1,
+      "expected_random_precision": 0.057,
+      "top10": [
+        {
+          "id": "1312250",
+          "cosine": 0.3707972466945648,
+          "has_target_tag": false
+        },
+        {
+          "id": "1340350",
+          "cosine": 0.3678276836872101,
+          "has_target_tag": false
+        },
+        {
+          "id": "320050",
+          "cosine": 0.31521308422088623,
+          "has_target_tag": false
+        },
+        {
+          "id": "1354100",
+          "cosine": 0.31112751364707947,
+          "has_target_tag": true
+        },
+        {
+          "id": "1266900",
+          "cosine": 0.28975215554237366,
+          "has_target_tag": false
+        },
+        {
+          "id": "776900",
+          "cosine": 0.2840285301208496,
+          "has_target_tag": false
+        },
+        {
+          "id": "1003650",
+          "cosine": 0.25783705711364746,
+          "has_target_tag": false
+        },
+        {
+          "id": "1350850",
+          "cosine": 0.25647392868995667,
+          "has_target_tag": false
+        },
+        {
+          "id": "1083950",
+          "cosine": 0.25520846247673035,
+          "has_target_tag": false
+        },
+        {
+          "id": "1240950",
+          "cosine": 0.25416508316993713,
+          "has_target_tag": false
+        }
+      ]
+    }
+  ],
+  "limitations": "Fixed exploratory genre prompts; exact tags are incomplete proxies. This does not evaluate free-form text search or human sonic judgments. Zero-positive targets remain in raw rows but are excluded from macro means."
+}

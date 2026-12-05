@@ -1,6 +1,14 @@
-Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 10 files:  20%|██        | 2/10 [00:00<00:00, 19.87it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 42.05it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:00, 42.05it/s]Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  3.67s/it]Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  2.64s/it]
-Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 8358.58it/s]
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 10 files:  20%|██        | 2/10 [00:00<00:00, 19.87it/s]
+Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 42.05it/s]
+Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:00, 42.05it/s]
+Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  3.67s/it]
+Fetching 10 files: 100%|██████████| 10/10 [00:26<00:00,  2.64s/it]
+
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 555/555 [00:00<00:00, 8358.58it/s]
 inputs [('input_features', (2, 1, 1001, 64), -100.0, 16.184940338134766), ('is_longer', (2, 1), 0.0, 0.0)]
 audio config ClapAudioConfig {
   "aff_block_r": 4,

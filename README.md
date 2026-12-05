@@ -33,6 +33,9 @@ pip install -e .            # add ".[dev]" for pytest, ".[notebook]" for the lis
 
 ## Quickstart
 
+For the current 1,000-track baseline, use the [bounded acquisition and evaluation runbook](docs/BASELINE_RUNBOOK.md).
+
+
 ```bash
 # 1. Metadata (small; downloads a tag TSV from the MTG-Jamendo repo)
 audio-sim download-metadata --name autotagging
@@ -150,9 +153,9 @@ have a section identical to one of A's; D only *leans* toward A on average):
 
 Song-level cosine is *fooled* — it ranks D top because D's mean aligns with A's —
 while segment-max correctly surfaces B and C, which each contain a near-identical
-section. On real (non-synthetic) audio, remember CLAP's cosines sit in a narrow
-high band, so segment-level scores separate less dramatically than this
-controlled demo; rank order remains the signal.
+section. These illustrations used the former music checkpoint. Its compressed real-audio
+cosines motivated the checkpoint diagnosis; see the current baseline report
+for results with the replacement general checkpoint.
 
 ## Real-audio smoke test
 
