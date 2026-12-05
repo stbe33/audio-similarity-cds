@@ -1,4 +1,4 @@
-"""LAION-CLAP encoder (``laion/larger_clap_music``) via HuggingFace Transformers.
+"""LAION-CLAP encoder (``laion/larger_clap_general``) via HuggingFace Transformers.
 
 CLAP expects 48 kHz mono waveforms and projects audio (and text) into a shared
 512-d space, so the same model can answer both "songs like this song" and
@@ -20,7 +20,7 @@ from .base import Embedder, iter_batches, resolve_device
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
 
 
-def _prepare_checkpoint(checkpoint: str) -> str:
+def _prepare_checkpoint(checkpoint: str, revision: str | None = None) -> str:
     """Return a local path transformers can load, converting .bin -> safetensors.
 
     transformers refuses to ``torch.load`` pickle (.bin) weights on torch < 2.6
@@ -37,7 +37,7 @@ def _prepare_checkpoint(checkpoint: str) -> str:
     try:
         from huggingface_hub import snapshot_download
 
-        snap = Path(snapshot_download(checkpoint))
+        snap = Path(snapshot_download(checkpoint, revision=revision))
     except Exception:
         return checkpoint  # offline / non-hub id: let from_pretrained decide
 
@@ -66,9 +66,10 @@ class ClapEmbedder(Embedder):
 
     def __init__(
         self,
-        checkpoint: str = "laion/larger_clap_music",
+        checkpoint: str = "laion/larger_clap_general",
         device: str = "auto",
         batch_size: int = 16,
+        revision: str | None = None,
     ) -> None:
         import torch
         from transformers import ClapModel, ClapProcessor
@@ -78,9 +79,10 @@ class ClapEmbedder(Embedder):
         self.batch_size = batch_size
         self.device = resolve_device(device)
 
-        resolved = _prepare_checkpoint(checkpoint)
-        self.model = ClapModel.from_pretrained(resolved).to(self.device).eval()
-        self.processor = ClapProcessor.from_pretrained(resolved)
+        resolved = _prepare_checkpoint(checkpoint, revision)
+        self.revision = revision
+        self.model = ClapModel.from_pretrained(resolved, revision=revision).to(self.device).eval()
+        self.processor = ClapProcessor.from_pretrained(resolved, revision=revision)
         self.dim = int(self.model.config.projection_dim)
 
     def _fallback_to_cpu(self) -> None:

@@ -29,9 +29,10 @@ class SegmentConfig:
 @dataclass
 class ModelConfig:
     name: str = "clap"
-    checkpoint: str = "laion/larger_clap_music"
+    checkpoint: str = "laion/larger_clap_general"
     device: str = "auto"                # auto | cpu | mps | cuda
     batch_size: int = 16
+    revision: str | None = None
 
 
 @dataclass
@@ -39,9 +40,9 @@ class PathsConfig:
     data_dir: str = "data"
     raw_audio_dir: str = "data/raw"
     metadata_dir: str = "data/metadata"
-    embeddings_dir: str = "embeddings"
-    index_path: str = "embeddings/song_index.npz"
-    subset_file: str = "data/subset.txt"
+    embeddings_dir: str = "embeddings/general"
+    index_path: str = "embeddings/general/song_index.npz"
+    subset_file: str = "data/subset-1000.txt"
 
 
 @dataclass

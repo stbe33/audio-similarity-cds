@@ -6,14 +6,14 @@ The goal is a system that, given a song, retrieves other songs that *sound* simi
 similar genre, mood, instrumentation, and production style — using the **audio itself**,
 not artist/genre metadata. The approach is well-established: segment each track, embed the
 segments with a pretrained music encoder, pool to a song-level vector, and rank by cosine
-similarity. The repo is currently empty, so this is a greenfield build.
+similarity. The initial implementation is complete; see docs/STATUS.md for current validation status.
 
 This outline defines milestone 1: **a working retrieval baseline** on a small slice of
 MTG-Jamendo, built so the encoder is swappable and evaluation is quantitative from day one.
 
 ### Confirmed decisions (from planning)
 - **Environment:** local **Mac (Apple Silicon)** — favors the PyTorch stack; Essentia/TensorFlow is deferred.
-- **First encoder:** **CLAP** (`laion/larger_clap_music`) — clean PyTorch/MPS install, 512-dim, and can embed *text* so queries like "mellow jazz guitar" work. Discogs-EffNet is wired in later behind the same interface.
+- **First encoder:** **CLAP** (initially `laion/larger_clap_music`; baseline now uses `laion/larger_clap_general` after checkpoint diagnosis) — clean PyTorch/MPS install, 512-dim, and can embed *text* so queries like "mellow jazz guitar" work. Discogs-EffNet is wired in later behind the same interface.
 - **Data scale:** **~1–2k tracks** from MTG-Jamendo (laptop-friendly, iterate in minutes–hours).
 - **Evaluation:** **tag-overlap metrics** (precision@k, Jaccard, tag-weighted nDCG) **+ spot listening**.
 

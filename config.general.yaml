@@ -2,6 +2,7 @@
 model:
   name: clap
   checkpoint: laion/larger_clap_general
+  revision: ada0c23a36c4e8582805bb38fec3905903f18b41
   device: auto
   batch_size: 16
 paths:

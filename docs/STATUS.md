@@ -1,5 +1,9 @@
 # Project status — December 5, 2026
 
+Current run: checkpoint diagnosis completed; the 1,000-track evaluation is being prepared. See [BASELINE_RUNBOOK.md](BASELINE_RUNBOOK.md) for reproducible commands.
+
+The music checkpoint was found to collapse unrelated inputs; the baseline now uses pinned laion/larger_clap_general with isolated caches. The historical 42-track numbers below are retained as a record, not evidence for the new checkpoint.
+
 Milestone 1 is implemented but not yet validated at the planned 1–2k-track scale.
 The first tagged retrieval pilot now runs end to end locally.
 

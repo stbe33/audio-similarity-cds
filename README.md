@@ -2,6 +2,13 @@
 
 Current progress, pilot results, and next steps: [docs/STATUS.md](docs/STATUS.md).
 
+**Checkpoint update (December 5):** the baseline now uses `laion/larger_clap_general`.
+The former music checkpoint produced near-constant embeddings; CPU/MPS checks
+and an alternate-checkpoint comparison isolate this as a checkpoint issue.
+Historical figures and findings below used the former checkpoint; see
+[the diagnosis](docs/results/checkpoint-diagnosis/README.md) for current evidence.
+New caches and the index live under `embeddings/general/`.
+
 Find songs that **sound** alike — similar genre, mood, instrumentation, and
 production — from the audio itself, not from artist or genre metadata.
 
@@ -85,7 +92,7 @@ per category (genre / instrument / mood/theme) and overall:
 - **nDCG@k** — graded by tag Jaccard
 - **random floor** — same metrics under random ranking; the bar to beat
 
-Reports are written to `embeddings/eval_report.{json,md}`.
+Reports are written beneath the configured embeddings directory.
 
 ## Visualizing communities
 

@@ -13,7 +13,8 @@ def build_embedder(cfg: ModelConfig) -> Embedder:
         from .clap import ClapEmbedder
 
         return ClapEmbedder(
-            checkpoint=cfg.checkpoint, device=cfg.device, batch_size=cfg.batch_size
+            checkpoint=cfg.checkpoint, device=cfg.device, batch_size=cfg.batch_size,
+            revision=cfg.revision,
         )
     # Discogs-EffNet (TensorFlow/Essentia) is milestone 2.
     raise ValueError(f"unknown model '{cfg.name}' (available: clap)")

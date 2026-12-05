@@ -65,14 +65,27 @@ def embed_corpus(
     for key, path in iterator:
         cache = cache_dir / f"{key}.npz"
         source = Path(path).stat()
-        signature = hashlib.sha256(json.dumps({
-            "checkpoint": getattr(embedder, "checkpoint", embedder.name),
-            "revision": getattr(getattr(getattr(embedder, "model", None), "config", None), "_commit_hash", None),
-            "segment": asdict(cfg.segment), "mono": cfg.audio.mono,
-            "sample_rate": embedder.target_sr,
-            "source": str(Path(path).resolve()), "size": source.st_size,
-            "mtime_ns": source.st_mtime_ns, "schema": 1,
-        }, sort_keys=True).encode()).hexdigest()
+        signature = hashlib.sha256(
+            json.dumps(
+                {
+                    "checkpoint": getattr(embedder, "checkpoint", embedder.name),
+                    "requested_revision": getattr(embedder, "revision", None),
+                    "revision": getattr(
+                        getattr(getattr(embedder, "model", None), "config", None),
+                        "_commit_hash",
+                        None,
+                    ),
+                    "segment": asdict(cfg.segment),
+                    "mono": cfg.audio.mono,
+                    "sample_rate": embedder.target_sr,
+                    "source": str(Path(path).resolve()),
+                    "size": source.st_size,
+                    "mtime_ns": source.st_mtime_ns,
+                    "schema": 1,
+                },
+                sort_keys=True,
+            ).encode()
+        ).hexdigest()
         reusable = False
         if cache.exists() and not overwrite:
             with np.load(cache) as data:
