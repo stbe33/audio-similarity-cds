@@ -42,5 +42,31 @@ class TestVerifiedSample(unittest.TestCase):
                 self.assertEqual(Path("data/subset-1000.txt").read_text(), "1\n")
                 with self.assertRaises(ValueError):
                     module.prepare(["sample.tar"], {"sample.tar": "wrong"}, {}, n=1)
+                Path("sample.tar").rename("sample-00.tar")
+                track_hashes = {"00/1.low.mp3": hashlib.sha256(b"abc").hexdigest()}
+                module.prepare(
+                    ["sample-00.tar"],
+                    {"sample-00.tar": "wrong"},
+                    track_hashes,
+                    n=1,
+                    verify_all_members=True,
+                )
+                import json
+
+                manifest = json.loads(
+                    Path("data/sample-1000-manifest.json").read_text()
+                )
+                self.assertFalse(
+                    manifest["archives"]["sample-00.tar"]["archive_matches"]
+                )
+                track_hashes["00/2.low.mp3"] = "missing"
+                with self.assertRaises(ValueError):
+                    module.prepare(
+                        ["sample-00.tar"],
+                        {"sample-00.tar": "wrong"},
+                        track_hashes,
+                        n=1,
+                        verify_all_members=True,
+                    )
             finally:
                 os.chdir(previous)

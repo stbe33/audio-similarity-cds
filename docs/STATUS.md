@@ -1,13 +1,21 @@
 # Project status — December 5, 2026
 
-Current run: checkpoint diagnosis completed; the 1,000-track evaluation is being prepared. See [BASELINE_RUNBOOK.md](BASELINE_RUNBOOK.md) for reproducible commands.
+Current run: checkpoint diagnosis completed; the exact 1,000-track sample is verified and embedding is in progress. See [BASELINE_RUNBOOK.md](BASELINE_RUNBOOK.md) for reproducible commands.
 
 The music checkpoint was found to collapse unrelated inputs; the baseline now uses pinned laion/larger_clap_general with isolated caches. The historical 42-track numbers below are retained as a record, not evidence for the new checkpoint.
 
 Milestone 1 is implemented but not yet validated at the planned 1–2k-track scale.
 The first tagged retrieval pilot now runs end to end locally.
 
-## Completed this session
+## Current larger run
+
+- Selected 1,000 genre-tagged excerpts from 1,128 eligible tracks across official shards 00 and 50 (seed 42). Exact provenance is recorded locally in data/sample-1000-manifest.json.
+- Shard 50 matches the official archive hash and all 554 member hashes. Shard 00 retains a container checksum discrepancy, but all 586 official members are present and individually checksum-verified. The preparation tool requires explicit complete-member verification for this alternative and records the discrepancy.
+- A 332-track intermediate check with the general checkpoint gave overall precision@10 0.530 versus random 0.231. This is a progress check, not the final evaluation.
+- Added song/max/chamfer comparisons, paired query and artist-cluster bootstrap intervals, different-artist candidate filtering, and a blind human listening worksheet generator.
+- 64 tests pass. Full-scale results and human ratings are still pending.
+
+## Earlier pilot session
 
 - Synced local main to GitHub before starting; created a local Python 3.12 virtual environment with development and visualization dependencies.
 - Fixed metadata downloading: GitHub raw serves the upstream autotagging.tsv symlink as a filename. Follow bounded, same-directory TSV links and reject malformed responses before replacing the destination. Metadata now contains 55,609 tracks.

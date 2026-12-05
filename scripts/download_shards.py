@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Resume official audio shards with bounded parallel ranges. Verify with prepare_verified_sample.py."""
 
-import concurrent.futures, requests, shutil, time
+import concurrent.futures
+import requests
+import shutil
+import time
 from pathlib import Path
 
 
@@ -15,6 +18,8 @@ def fetch_shard(number):
     start = dest.stat().st_size if dest.exists() else 0
     if start == size:
         return
+    if start > size:
+        raise ValueError(f"Local archive exceeds upstream size: {dest}")
     width = 64 * 1024 * 1024
     ranges = [
         (offset, min(offset + width, size) - 1) for offset in range(start, size, width)
@@ -72,4 +77,4 @@ if __name__ == "__main__":
         parser.error("shard IDs must be 0–99")
     Path("data/shards").mkdir(parents=True, exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(fetch_shard, args.shards))
+        list(pool.map(fetch_shard, sorted(set(args.shards))))

@@ -30,25 +30,33 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def prepare(shards, tar_checks, track_checks, n=1000, seed=42):
+def prepare(
+    shards, tar_checks, track_checks, n=1000, seed=42, verify_all_members=False
+):
     tracks = load_autotagging_tsv("data/metadata/autotagging.tsv")
     by_path = {m.path: key for key, m in tracks.items()}
     available = {}
     provenance = {}
+    archive_integrity = {}
     for archive in sorted(map(Path, shards)):
         actual = sha256(archive)
-        if actual != tar_checks[archive.name]:
+        matches = actual == tar_checks[archive.name]
+        if not matches and not verify_all_members:
             raise ValueError(f"Archive checksum mismatch: {archive}")
+        seen = set()
         with tarfile.open(archive, "r|") as tar:
             for member in tar:
                 original = member.name.removeprefix("./")
                 path = original.replace(".low.mp3", ".mp3")
-                if not member.isfile() or path not in by_path:
+                if not member.isfile() or original not in track_checks:
                     continue
                 content = tar.extractfile(member).read()
                 digest = hashlib.sha256(content).hexdigest()
                 if digest != track_checks[original]:
                     raise ValueError(f"Track checksum mismatch: {original}")
+                seen.add(original)
+                if path not in by_path:
+                    continue
                 key = by_path[path]
                 available[key] = tracks[key]
                 destination = Path("data/raw") / path
@@ -60,6 +68,24 @@ def prepare(shards, tar_checks, track_checks, n=1000, seed=42):
                     "member": original,
                     "sha256": digest,
                 }
+        if not matches:
+            # A mismatching container is acceptable only if every official
+            # audio member is present exactly as specified by its SHA-256.
+            prefix = archive.name.rsplit("-", 1)[-1].removesuffix(".tar") + "/"
+            expected = {name for name in track_checks if name.startswith(prefix)}
+            if not expected or seen != expected:
+                raise ValueError(f"Incomplete member verification: {archive}")
+        archive_integrity[archive.name] = {
+            "expected_sha256": tar_checks[archive.name],
+            "observed_sha256": actual,
+            "archive_matches": matches,
+            "verified_members": len(seen),
+            "verification": (
+                "archive and per-track hashes"
+                if matches
+                else "complete official member set and per-track hashes; container mismatch retained"
+            ),
+        }
         print(archive.name, len(available), "tagged tracks available", flush=True)
     # Exclude untagged-genre tracks rather than treating them as a genre stratum.
     eligible = {k: v for k, v in sorted(available.items()) if v.tags_in("genre")}
@@ -73,7 +99,7 @@ def prepare(shards, tar_checks, track_checks, n=1000, seed=42):
         "eligible": len(eligible),
         "sampling": "round robin across lexically first genre tag; seeded shuffle within stratum",
         "source": "MTG-Jamendo raw_30s/audio-low; 30-second excerpts, not whole songs",
-        "archives": {Path(s).name: tar_checks[Path(s).name] for s in shards},
+        "archives": archive_integrity,
         "tracks": {k: provenance[k] for k in selected},
     }
     Path("data/sample-1000-manifest.json").write_text(
@@ -87,5 +113,16 @@ if __name__ == "__main__":
     p.add_argument("--tar-checks", required=True)
     p.add_argument("--track-checks", required=True)
     p.add_argument("--n", type=int, default=1000)
+    p.add_argument(
+        "--verify-all-members",
+        action="store_true",
+        help="For a container hash mismatch, require complete official member coverage and every member hash instead",
+    )
     a = p.parse_args()
-    prepare(a.shards, checksums(a.tar_checks), checksums(a.track_checks), a.n)
+    prepare(
+        a.shards,
+        checksums(a.tar_checks),
+        checksums(a.track_checks),
+        a.n,
+        verify_all_members=a.verify_all_members,
+    )
