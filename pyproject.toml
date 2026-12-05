@@ -9,7 +9,11 @@ description = "Audio-based music similarity: segment -> CLAP embed -> cosine ret
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "idhantag" }]
+authors = [
+    { name = "Thai Koehnle", email = "tak86@cornell.edu" },
+    { name = "Idhant Gode", email = "iag32@cornell.edu" },
+    { name = "Makhmut Omar", email = "mo495@cornell.edu" },
+]
 dependencies = [
     "numpy>=1.23",
     "pyyaml>=6.0",

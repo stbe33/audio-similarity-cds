@@ -2,6 +2,12 @@
 
 The research prototype and its quantitative baseline are ready to hand over. Human listening ratings are the remaining milestone-1 acceptance check. The project is a CLI/research pipeline; a production app and a second encoder are later milestones.
 
+## Team
+
+- Thai Koehnle — [tak86@cornell.edu](mailto:tak86@cornell.edu)
+- Idhant Gode — [iag32@cornell.edu](mailto:iag32@cornell.edu)
+- Makhmut Omar — [mo495@cornell.edu](mailto:mo495@cornell.edu)
+
 ## Start here
 
 1. Read [STATUS.md](STATUS.md) for current findings and limitations.

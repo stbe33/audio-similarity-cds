@@ -22,6 +22,12 @@ MTG-Jamendo shards ─▶ subset ─▶ load+resample(48k mono) ─▶ segment(1
    ─▶ CLAP embed ─▶ mean-pool + L2-norm ─▶ song index ─▶ cosine top-k ─▶ evaluate
 ```
 
+## Team
+
+- Thai Koehnle — [tak86@cornell.edu](mailto:tak86@cornell.edu)
+- Idhant Gode — [iag32@cornell.edu](mailto:iag32@cornell.edu)
+- Makhmut Omar — [mo495@cornell.edu](mailto:mo495@cornell.edu)
+
 ## Install
 
 Python 3.9+. CLAP runs on CPU/MPS on Apple Silicon; a GPU is optional.
