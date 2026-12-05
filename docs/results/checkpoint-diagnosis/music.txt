@@ -1,0 +1,55 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 2968.79it/s]
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 7415.03it/s]
+inputs [('input_features', (2, 1, 1001, 64), -100.0, 16.184940338134766), ('is_longer', (2, 1), 0.0, 0.0)]
+audio config ClapAudioConfig {
+  "aff_block_r": 4,
+  "attention_probs_dropout_prob": 0.0,
+  "depths": [
+    2,
+    2,
+    12,
+    2
+  ],
+  "drop_path_rate": 0.0,
+  "dtype": "float32",
+  "enable_fusion": false,
+  "enable_patch_layer_norm": true,
+  "flatten_patch_embeds": true,
+  "fusion_type": null,
+  "hidden_act": "gelu",
+  "hidden_dropout_prob": 0.1,
+  "hidden_size": 1024,
+  "initializer_factor": 1.0,
+  "layer_norm_eps": 1e-05,
+  "mlp_ratio": 4.0,
+  "model_type": "clap_audio_model",
+  "num_attention_heads": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "num_classes": 527,
+  "num_hidden_layers": 4,
+  "num_mel_bins": 64,
+  "patch_embed_input_channels": 1,
+  "patch_embeds_hidden_size": 128,
+  "patch_size": 4,
+  "patch_stride": [
+    4,
+    4
+  ],
+  "projection_dim": 512,
+  "projection_hidden_act": "relu",
+  "qkv_bias": true,
+  "spec_size": 256,
+  "transformers_version": "5.26.0",
+  "window_size": 8
+}
+
+cpu cosine [[1.0000005  0.99282867]
+ [0.99282867 1.0000004 ]] cross [[0.00759794 0.00847074]
+ [0.00818366 0.00914793]]
+mps cosine [[0.99999994 0.9928288 ]
+ [0.9928288  1.0000004 ]] cross [[0.00759795 0.00847075]
+ [0.00818366 0.00914792]] delta 1.0430813e-07

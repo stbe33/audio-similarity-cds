@@ -1,0 +1,10 @@
+# Validated alternate checkpoint; isolated from historical music-model caches.
+model:
+  name: clap
+  checkpoint: laion/larger_clap_general
+  device: auto
+  batch_size: 16
+paths:
+  embeddings_dir: embeddings/general
+  index_path: embeddings/general/song_index.npz
+  subset_file: data/subset-1000.txt

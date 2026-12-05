@@ -1,0 +1,63 @@
+Fetching real audio clips (librosa example corpus, first run downloads)...
+  brahms         45.8s  [classical/orchestral]
+  nutcracker    119.9s  [classical/orchestral]
+  sweetwaltz     49.2s  [classical/orchestral]
+  pistachio      70.8s  [ragtime piano]
+  trumpet         5.3s  [solo trumpet]
+  choice         25.0s  [electronic (drum & bass)]
+  vibeace        61.5s  [electronic/funk]
+  fishin        133.0s  [pop/country song]
+  robin           2.7s  [non-music (bird call)]
+  humpback       64.8s  [non-music (whale song)]
+
+Loading laion/larger_clap_general...
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4113.68it/s]
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 12754.79it/s]
+Embedding 10 real tracks (segment -> CLAP -> mean-pool)...
+embed[clap]:   0%|          | 0/10 [00:00<?, ?it/s]embed[clap]:  10%|█         | 1/10 [00:00<00:04,  1.99it/s]embed[clap]:  20%|██        | 2/10 [00:01<00:05,  1.59it/s]embed[clap]:  30%|███       | 3/10 [00:01<00:03,  2.06it/s]embed[clap]:  40%|████      | 4/10 [00:01<00:02,  2.12it/s]embed[clap]:  60%|██████    | 6/10 [00:02<00:01,  3.56it/s]embed[clap]:  70%|███████   | 7/10 [00:02<00:00,  3.27it/s]embed[clap]:  80%|████████  | 8/10 [00:03<00:00,  2.22it/s]embed[clap]: 100%|██████████| 10/10 [00:03<00:00,  2.96it/s]embed[clap]: 100%|██████████| 10/10 [00:03<00:00,  2.63it/s]
+Saved 10 song vectors (dim=512) -> /Users/thaikoehnle/Desktop/audio-similarity-cds/embeddings/real_demo/real_index.npz
+
+--- Nearest real-audio neighbor per track (song-level cosine) ---
+  brahms       [classical/orchestral    ] -> nutcracker   [classical/orchestral    ] cos=0.857
+  nutcracker   [classical/orchestral    ] -> brahms       [classical/orchestral    ] cos=0.857
+  sweetwaltz   [classical/orchestral    ] -> vibeace      [electronic/funk         ] cos=0.818
+  pistachio    [ragtime piano           ] -> nutcracker   [classical/orchestral    ] cos=0.830
+  trumpet      [solo trumpet            ] -> pistachio    [ragtime piano           ] cos=0.614
+  choice       [electronic (drum & bass)] -> vibeace      [electronic/funk         ] cos=0.662
+  vibeace      [electronic/funk         ] -> nutcracker   [classical/orchestral    ] cos=0.824
+  fishin       [pop/country song        ] -> choice       [electronic (drum & bass)] cos=0.621
+  robin        [non-music (bird call)   ] -> humpback     [non-music (whale song)  ] cos=0.385
+  humpback     [non-music (whale song)  ] -> brahms       [classical/orchestral    ] cos=0.623
+
+--- Full pairwise cosine similarity ---
+                brahms nutcrack sweetwal pistachi  trumpet   choice  vibeace   fishin    robin humpback
+brahms           1.000    0.857    0.620    0.800    0.608    0.568    0.692    0.604    0.278    0.623
+nutcracker       0.857    1.000    0.817    0.830    0.569    0.558    0.824    0.545    0.293    0.579
+sweetwaltz       0.620    0.817    1.000    0.776    0.600    0.499    0.818    0.471    0.331    0.516
+pistachio        0.800    0.830    0.776    1.000    0.614    0.567    0.796    0.543    0.227    0.524
+trumpet          0.608    0.569    0.600    0.614    1.000    0.474    0.555    0.425    0.327    0.383
+choice           0.568    0.558    0.499    0.567    0.474    1.000    0.662    0.621    0.231    0.518
+vibeace          0.692    0.824    0.818    0.796    0.555    0.662    1.000    0.580    0.246    0.543
+fishin           0.604    0.545    0.471    0.543    0.425    0.621    0.580    1.000    0.201    0.439
+robin            0.278    0.293    0.331    0.227    0.327    0.231    0.246    0.201    1.000    0.385
+humpback         0.623    0.579    0.516    0.524    0.383    0.518    0.543    0.439    0.385    1.000
+
+--- Text query -> top-3 real audio matches ---
+  "classical orchestral music"
+      -> nutcracker(0.350), brahms(0.340), vibeace(0.156)
+  "electronic drum and bass"
+      -> trumpet(0.037), sweetwaltz(0.034), vibeace(0.015)
+  "a bird call"
+      -> robin(0.214), humpback(0.090), brahms(-0.033)
+  "a solo trumpet"
+      -> trumpet(0.322), brahms(0.216), humpback(0.164)
+
+Self-similarity of a real track with structure: fishin (26 segments, [pop/country song])
+
+Communities over 10 real tracks: 4 found (modularity=0.321)
+  C0 (n=4): brahms[classical/orchestral], nutcracker[classical/orchestral], pistachio[ragtime piano], trumpet[solo trumpet]
+  C1 (n=2): choice[electronic (drum & bass)], fishin[pop/country song]
+  C2 (n=2): sweetwaltz[classical/orchestral], vibeace[electronic/funk]
+  C3 (n=2): robin[non-music (bird call)], humpback[non-music (whale song)]
+
+Figures written under: /Users/thaikoehnle/Desktop/audio-similarity-cds/embeddings/real_demo

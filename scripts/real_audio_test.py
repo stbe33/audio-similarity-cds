@@ -53,7 +53,7 @@ def fetch_real_audio() -> dict[str, str]:
 
 def main() -> int:
     cfg = Config.load()
-    out_dir = Path(__file__).resolve().parent.parent / "embeddings" / "real_demo"
+    out_dir = Path(cfg.paths.embeddings_dir) / "real_demo"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("Fetching real audio clips (librosa example corpus, first run downloads)...")
