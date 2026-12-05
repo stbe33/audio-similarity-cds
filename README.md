@@ -1,6 +1,6 @@
 # audio-similarity
 
-Current progress, pilot results, and next steps: [docs/STATUS.md](docs/STATUS.md).
+Start with the [teammate handoff](docs/HANDOFF.md), [shareable report](output/pdf/research-prototype-report.pdf), [current status](docs/STATUS.md), and [final baseline results](docs/results/baseline-1000/README.md).
 
 **Checkpoint update (December 5):** the baseline now uses `laion/larger_clap_general`.
 The former music checkpoint produced near-constant embeddings; CPU/MPS checks
@@ -33,37 +33,20 @@ pip install -e .            # add ".[dev]" for pytest, ".[notebook]" for the lis
 
 ## Quickstart
 
-For the current 1,000-track baseline, use the [bounded acquisition and evaluation runbook](docs/BASELINE_RUNBOOK.md).
-
+For a fresh machine, follow the [bounded acquisition and evaluation runbook](docs/BASELINE_RUNBOOK.md).
+On the prepared checkout:
 
 ```bash
-# 1. Metadata (small; downloads a tag TSV from the MTG-Jamendo repo)
-audio-sim download-metadata --name autotagging
-
-# 2. Audio. Full MTG-Jamendo is ~508 GB, so grab a subset. Easiest path:
-#    clone the dataset repo and let its script fetch the smallest labeled,
-#    low-quality-audio subset (~46 GB), then copy just the tracks we sampled.
-#    (Or point data/raw at ANY folder of audio files and skip MTG entirely.)
-git clone https://github.com/MTG/mtg-jamendo-dataset
-python3 mtg-jamendo-dataset/scripts/download/download.py \
-    --dataset autotagging_moodtheme --type audio-low --from mtg-fast \
-    data/_full --unpack --remove
-
-# 3. Pick a genre-balanced ~1.5k-track subset and embed it
-audio-sim subset --n 1500 --category genre
-audio-sim embed
-
-# 4. Query and evaluate
-audio-sim query --key <TRACK_ID>
-audio-sim query --text "mellow jazz guitar"     # CLAP text->audio search
-audio-sim evaluate --k 10
+source .venv/bin/activate
+export HF_HOME="$PWD/data/huggingface"
+audio-sim info
+audio-sim query --key 1312250 --k 5
+audio-sim query --text "jazz music" --k 5
+audio-sim query --key 1312250 --rerank chamfer --k 5
 ```
 
-`audio-sim info` shows config and how many tracks/embeddings are present.
-
-> If you downloaded the full subset to `data/_full`, copy only the sampled
-> tracks into `data/raw` with `copy_subset` (see `src/audio_similarity/data/download.py`)
-> so you embed ~1.5k files, not all of them.
+See the [handoff](docs/HANDOFF.md) for the demo walkthrough, local data inventory,
+remaining listening acceptance check, and next milestone.
 
 ## How it works (modules)
 

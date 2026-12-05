@@ -1,140 +1,106 @@
 \documentclass[11pt]{article}
-
 \usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{hyperref}
-
-\title{Audio-Based Music Similarity:\\\large Preliminary Results}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Audio-Based Music Similarity: Research Prototype and Baseline Results},pdfauthor={idhantag}}
+\title{Audio-Based Music Similarity:\\\large Research Prototype and Baseline Results}
 \author{idhantag}
-\date{November 2026}
-
+\date{December 5, 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We are building a system that retrieves musically similar songs directly from
-audio --- genre, mood, instrumentation, production style --- rather than from
-artist or genre metadata. The pipeline segments each track, embeds segments
-with a pretrained audio-language model (CLAP), pools to a song-level vector,
-and ranks candidates by cosine similarity. \textbf{No tagged music dataset
-(e.g.\ MTG-Jamendo) has been embedded or evaluated yet.} This note reports
-three small sanity checks on synthetic data with known ground truth,
-confirming that the core mechanics --- the encoder's output, community
-detection, and segment-level comparison --- behave as intended, followed by
-a first qualitative look at real, licensed audio clips run through the same
-pipeline.
+We implemented an audio-based music retrieval pipeline and evaluated it on
+1,000 tagged MTG-Jamendo tracks. Excluding same-artist candidates,
+song cosine achieves precision@10 of 0.565 versus 0.231 for
+random retrieval, using shared tags as a proxy for similarity. Segment
+reranking does not show a clear overall gain. A fixed genre-prompt check
+also exceeds its random expectation. Human listening validation remains
+pending; these results establish a quantitative research baseline.
 \end{abstract}
 
-\section{Pipeline}
+\section{System and data}
+Audio is decoded to 48\,kHz mono and split into overlapping 10-second windows
+with a 5-second hop and padded tails. CLAP embeds each window into 512
+dimensions; mean pooling and L2 normalization produce a song vector.
+Retrieval ranks songs by cosine similarity. Cached segment vectors support
+segment-max and symmetric chamfer reranking of the top 50 song candidates.
 
-Each track is split into overlapping 10-second windows, each window is
-embedded by CLAP into a 512-d vector, and a track's window embeddings are
-mean-pooled into one song vector. Songs are then ranked against each other
-(or against a text query) by cosine similarity. A later evaluation stage will
-score retrieval quality against shared MTG-Jamendo tags once real audio is
-embedded.
+The active encoder is \texttt{laion/larger\_clap\_general}, with pinned revision:\\
+\texttt{ada0c23a36c4e8582805bb38fec3905903f18b41}. A controlled CPU/MPS check
+found nearly constant embeddings from the former music checkpoint; replacing
+that checkpoint restored separation. On identical trumpet and electronic
+clips, their cosine fell from approximately 0.993 to 0.444. CPU and MPS
+outputs agreed within $2\times10^{-7}$ maximum coordinate difference on
+that diagnostic pair.
 
-\section{Preliminary checks}
+The fixed sample contains 62.58 hours of full audio from 699 artists and
+79 primary genre strata. Seeded round-robin selection across the lexically
+first genre tag selects 1,000 of 1,128 eligible tracks from official shards
+00 and 50. Decoded durations range from about 30 to 1,724 seconds, median
+211 seconds. Despite its name, the \texttt{raw\_30s} release supplied full
+tracks, not fixed 30-second excerpts. Tags cover 1,000 genre queries,
+466 instrument queries and 333 mood/theme queries.
 
-These three checks use synthetic data designed to have a known right answer,
-so we can confirm each stage of the pipeline works correctly before pointing
-it at real music.
-
-\paragraph{Encoder output.} Running a handful of simple synthetic tones
-through the real CLAP model produced well-formed embeddings that ordered the
-clips sensibly --- two near-identical tones scored as nearly identical,
-while an octave-different tone scored noticeably lower. One caveat: all
-pairwise similarities landed in a fairly narrow, high range, suggesting that
-absolute similarity scores should be read as a ranking signal rather than a
-fixed threshold.
-
-\paragraph{Community detection.} We generated 180 synthetic song vectors
-forming six well-separated clusters, built a similarity graph over them, and
-ran automatic community detection. It recovered all six clusters exactly,
-with no mixing between them (Figure~\ref{fig:communities}).
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.6\textwidth]{examples/communities_heatmap.png}
-  \caption{Similarity matrix of the 180 synthetic vectors, reordered by
-  detected community. Each dark block is one of the six recovered,
-  perfectly-separated communities.}
-  \label{fig:communities}
-\end{figure}
-
-\paragraph{Segment-level comparison.} Averaging a song's segments into one
-vector can miss two songs that share just one distinctive section. We tested
-this with synthetic songs where two candidates each share one section with a
-query song, while a third ``decoy'' shares no section but is diffusely
-similar on average. As Table~\ref{tab:segments} shows, whole-song similarity
-was fooled by the decoy, ranking it highest; comparing songs at the segment
-level instead correctly surfaced the two genuine partial matches.
+\section{Evaluation}
+Leave-one-out retrieval is scored by shared-tag precision@10, Jaccard and
+nDCG. Random scores average 20 rankings per query. We report ordinary query
+and artist-cluster bootstrap intervals from 2,000 resamples, using paired
+query differences for method comparisons. A second evaluation excludes
+same-artist candidates. Table~\ref{tab:results} shows that stricter setting;
+full per-query scores, rankings and intervals accompany the repository.
 
 \begin{table}[htbp]
-  \centering
-  \begin{tabular}{lrr}
-    \toprule
-    Candidate & Whole-song similarity & Best-segment similarity \\
-    \midrule
-    Shares one section (A) & 0.16          & \textbf{0.93} \\
-    Shares one section (B) & 0.21          & \textbf{0.91} \\
-    Decoy (no shared section) & \textbf{0.54} & 0.69 \\
-    \bottomrule
-  \end{tabular}
-  \caption{Whole-song similarity ranks the decoy above both genuine partial
-  matches; comparing at the segment level ranks them correctly.}
-  \label{tab:segments}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Category & Song cosine & Segment max & Chamfer & Random \\
+\midrule
+Genre & 0.496 & 0.481 & 0.496 & 0.177 \\
+Instrument & 0.289 & 0.295 & 0.291 & 0.138 \\
+Mood/theme & 0.074 & 0.072 & 0.083 & 0.024 \\
+All tags & 0.565 & 0.556 & 0.567 & 0.231 \\
+\bottomrule
+\end{tabular}
+\caption{Precision@10 with same-artist candidates excluded. Categories
+use their respective tagged-query subsets.}
+\label{tab:results}
 \end{table}
 
-\section{A first look at real audio}
-
-The checks above use synthetic data; as a first step onto real audio, we ran
-the same pipeline on 10 short, real, licensed music clips spanning several
-styles (classical, ragtime, electronic, a pop song, a solo instrument), plus
-two non-music clips (a bird call, a whale call) as an out-of-distribution
-check. These are not MTG-Jamendo tracks and carry no ground-truth tags, so
-this is a qualitative look, not an evaluation.
-
-Communities detected over the 10 clips grouped them by sonic texture rather
-than by genre label: the classical and piano pieces grouped together, the
-three rhythm/beat-driven tracks grouped together, and --- more surprising ---
-the solo instrument grouped with the two non-music clips, all three being
-sparse, sustained, and tonal rather than musically related. This fits the
-project's goal of sonic rather than genre similarity, though it means
-detected communities will not always match genre intuition.
-
-Two findings temper this. First, every pairwise similarity among the 10 real
-clips fell in a narrower range than even our synthetic tone check suggested,
-so the community structure in Figure~\ref{fig:real} is only visible because
-its color scale is zoomed to the top few percentage points. Second, text
-queries --- plain or using CLAP's recommended prompt template --- produced
-almost no separation between clips, regardless of what the query asked for;
-text-based search is not yet working at this scale. On a brighter note,
-looking at one real song's segments against each other (rather than against
-another song) shows a visibly distinct stretch partway through the track,
-suggesting the encoder does pick up on real section structure (e.g.\ a
-bridge) even while overall similarity scores stay compressed.
+The overall song-cosine artist-cluster 95\% interval is 0.545--0.585.
+Chamfer's paired overall gain is 0.002, interval $[-0.005,0.009]$, so there
+is no clear overall benefit. Its mood-tag gain is 0.009, interval
+$[0.002,0.016]$, an exploratory category-specific finding. Segment-max
+reduces genre precision. We retain song cosine as the default.
 
 \begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.48\textwidth]{examples/selfsim_fishin.png}
-  \hfill
-  \includegraphics[width=0.48\textwidth]{examples/real_communities_heatmap.png}
-  \caption{Left: a real song's segments compared against each other, showing
-  a distinct section partway through. Right: similarity among the 10 real
-  clips, reordered by detected community; note the narrow color scale.}
-  \label{fig:real}
+\centering
+\includegraphics[width=\textwidth]{results/baseline-1000/precision.png}
+\caption{Artist-excluded precision@10 with 95\% artist-cluster bootstrap
+intervals. Each panel has its own vertical scale.}
 \end{figure}
 
-\section{Limitations}
+A separate predeclared check uses 12 genre prompts in two styles. Macro
+precision@10 is 0.517 for plain prompts and 0.508 for templated prompts,
+versus expected random 0.079. Both styles are reported. This is a narrow
+tag-based genre-retrieval check, not a free-form text-search benchmark.
 
-Everything above is a mechanism check, not a measurement of retrieval
-quality on real music: the synthetic checks use data with a known right
-answer, and the real-audio check uses untagged clips with no ground truth.
-No tagged dataset has been downloaded or embedded. The immediate next step
-is to embed a sample of real, tagged tracks (from MTG-Jamendo) and evaluate
-retrieval against their genre/mood/instrument tags, which will give the
-first real quantitative result.
+\section{Limitations and handoff}
+The fixed two-shard sample is not representative of an entire catalog.
+Tags are incomplete proxies for sound similarity; intervals describe this
+corpus and comparisons are exploratory. Every selected audio file matches
+its official per-track SHA-256. Shard 50 also matches its container hash;
+shard 00 retains a container mismatch, although all 586 expected audio
+members are present and individually match. The manifest records expected
+and observed hashes, and the container discrepancy's cause is unresolved.
 
+The implementation, configuration, sample manifest, dependency snapshot,
+results, tests and reproduction instructions are committed. Audio, model
+weights and embedding caches remain local. A blind 12-query listening
+worksheet randomizes method order and excludes same-artist candidates.
+\textbf{No human listening ratings have been supplied or inferred.}
+Completing those ratings and recording audible failures is the remaining
+milestone-1 acceptance check. A second encoder comparison follows after
+that acceptance.
 \end{document}

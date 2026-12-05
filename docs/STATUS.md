@@ -1,6 +1,6 @@
 # Project status — December 5, 2026
 
-The baseline is quantitatively validated on 1,000 real tagged tracks. Human listening validation remains pending, so milestone 1 is not yet fully complete.
+The research prototype is ready for teammate handoff; start with [HANDOFF.md](HANDOFF.md). The baseline is quantitatively validated on 1,000 real tagged tracks. Human listening validation remains pending, so milestone 1 is not yet fully complete.
 
 ## Current results
 
@@ -12,6 +12,7 @@ Segment-max lowers genre precision. Segment-chamfer has **no clear overall gain*
 
 The fixed 12-genre text check gives macro precision@10 **0.517** for plain prompts and **0.508** for templated prompts, versus expected random **0.079**. This supports useful genre text retrieval with the replacement checkpoint; it is not a free-form text-search benchmark.
 
+- [Shareable two-page writeup](../output/pdf/research-prototype-report.pdf)
 - [Full results, uncertainty intervals, provenance and figure](results/baseline-1000/README.md)
 - [Reproduction commands](BASELINE_RUNBOOK.md)
 - [Checkpoint diagnosis](results/checkpoint-diagnosis/README.md)
