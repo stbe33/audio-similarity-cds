@@ -38,8 +38,20 @@ def download_metadata(dest_dir: str | Path, name: str = "autotagging") -> Path:
     out = dest / filename
     url = RAW_BASE + filename
     print(f"Downloading {url} -> {out}")
-    with urllib.request.urlopen(url) as resp, open(out, "wb") as fh:  # noqa: S310
-        shutil.copyfileobj(resp, fh)
+    for _ in range(5):
+        with urllib.request.urlopen(url, timeout=60) as resp:  # noqa: S310
+            content = resp.read()
+        target = content.decode("utf-8").strip()
+        # GitHub raw serves repository symlinks as their relative target name.
+        if "\n" not in target and target.endswith(".tsv") and Path(target).name == target:
+            url = RAW_BASE + target
+            continue
+        if not content.startswith(b"TRACK_ID\t"):
+            raise ValueError(f"Invalid metadata response from {url}")
+        out.write_bytes(content)
+        break
+    else:
+        raise ValueError("Too many metadata symlink redirects")
     return out
 
 

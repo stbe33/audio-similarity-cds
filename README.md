@@ -1,5 +1,7 @@
 # audio-similarity
 
+Current progress, pilot results, and next steps: [docs/STATUS.md](docs/STATUS.md).
+
 Find songs that **sound** alike — similar genre, mood, instrumentation, and
 production — from the audio itself, not from artist or genre metadata.
 

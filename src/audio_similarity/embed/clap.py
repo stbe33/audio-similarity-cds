@@ -94,6 +94,7 @@ class ClapEmbedder(Embedder):
         moved = {k: v.to(self.device) for k, v in inputs.items()}
         with self._torch.no_grad():
             feats = self.model.get_audio_features(**moved)
+        feats = getattr(feats, "pooler_output", feats)
         return feats.detach().cpu().float().numpy()
 
     def embed_segments(self, segments: np.ndarray) -> np.ndarray:
@@ -104,7 +105,7 @@ class ClapEmbedder(Embedder):
         outputs = []
         for batch in iter_batches(segments, self.batch_size):
             inputs = self.processor(
-                audios=list(batch),
+                audio=list(batch),
                 sampling_rate=self.target_sr,
                 return_tensors="pt",
             )
@@ -124,4 +125,5 @@ class ClapEmbedder(Embedder):
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         with self._torch.no_grad():
             feats = self.model.get_text_features(**inputs)
+        feats = getattr(feats, "pooler_output", feats)
         return feats.detach().cpu().float().numpy().astype(np.float32)
