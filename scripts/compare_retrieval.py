@@ -3,6 +3,10 @@
 
 import argparse
 import json
+import platform
+import hashlib
+from dataclasses import asdict
+from importlib.metadata import version, PackageNotFoundError
 from pathlib import Path
 import numpy as np
 from audio_similarity.aggregate import l2_normalize
@@ -158,6 +162,12 @@ def compare(cfg, k=10, pool=50):
                 for g in scores
             },
         }
+    software = {"python": platform.python_version()}
+    for package in ("numpy", "torch", "transformers", "librosa"):
+        try:
+            software[package] = version(package)
+        except PackageNotFoundError:
+            software[package] = None
     return {
         "n_tracks": len(ids),
         "k": k,
@@ -167,6 +177,22 @@ def compare(cfg, k=10, pool=50):
         "random_trials": 20,
         "checkpoint": cfg.model.checkpoint,
         "revision": cfg.model.revision,
+        "software": software,
+        "segmentation": asdict(cfg.segment),
+        "pooling": "mean of segment vectors, then L2 normalization",
+        "track_ids": ids,
+        "n_artists": len({artists[key] for key in ids}),
+        "song_cosine_quantiles": dict(
+            zip(
+                ("min", "p05", "median", "p95", "max"),
+                np.quantile(
+                    sim[~np.eye(len(ids), dtype=bool)], [0, 0.05, 0.5, 0.95, 1]
+                ).tolist(),
+            )
+        ),
+        "metadata_sha256": hashlib.sha256(
+            (Path(cfg.paths.metadata_dir) / "autotagging.tsv").read_bytes()
+        ).hexdigest(),
         "results": outputs,
         "limitations": "Both query and artist-cluster bootstrap intervals are reported (2,000 resamples). These describe this fixed corpus, not generalization across datasets. Different-artist filtering removes same-artist candidates. Tag overlap is a proxy; no human ratings implied.",
     }

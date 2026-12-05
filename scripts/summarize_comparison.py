@@ -43,7 +43,7 @@ def render(report):
             "",
             report["limitations"],
             "",
-            "The fixed sample is balanced across primary genre-tag strata from two selected archive shards. It contains 30-second excerpts, not full songs. Results are descriptive; multiple method/category comparisons are exploratory. Genre/mood/instrument tags are incomplete and coarse. Human listening ratings are still required.",
+            "The fixed sample is balanced across primary genre-tag strata from two selected archive shards. It contains full tracks, not fixed-length excerpts. Results are descriptive; multiple method/category comparisons are exploratory. Genre/mood/instrument tags are incomplete and coarse. Human listening ratings are still required.",
             "",
         ]
     )

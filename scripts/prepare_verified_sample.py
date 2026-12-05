@@ -98,7 +98,8 @@ def prepare(
         "requested": n,
         "eligible": len(eligible),
         "sampling": "round robin across lexically first genre tag; seeded shuffle within stratum",
-        "source": "MTG-Jamendo raw_30s/audio-low; 30-second excerpts, not whole songs",
+        "source": "MTG-Jamendo raw_30s/audio-low; full tracks (duration checked by decoding)",
+        "metadata_sha256": sha256("data/metadata/autotagging.tsv"),
         "archives": archive_integrity,
         "tracks": {k: provenance[k] for k in selected},
     }
