@@ -50,9 +50,8 @@
 
 \begin{frame}{What Makes Two Songs Similar?}
   \begin{itemize}
-    \item We want to find songs that \textbf{sound} alike: genre, mood,
-      instrumentation, production style
-    \item Not: same artist, same hand-assigned genre label, same metadata
+    \item Find songs that \textbf{sound} alike --- genre, mood, instrumentation ---
+      not songs that merely share an artist or a hand-assigned tag
     \item The signal has to come from the \textbf{audio itself}
   \end{itemize}
 
@@ -62,16 +61,12 @@
       box/.style={draw=slate, thick, fill=slate!10, rounded corners=3pt,
         align=center, font=\small, minimum width=3.6cm, minimum height=1.1cm},
       good/.style={draw=em, thick, fill=emfill!20, rounded corners=3pt,
-        align=center, font=\small, minimum width=3.6cm, minimum height=1.1cm},
-      arr/.style={-{Stealth[length=6pt]}, thick}]
+        align=center, font=\small, minimum width=3.6cm, minimum height=1.1cm}]
     \node[box] (meta) {Artist / genre tag\\\footnotesize same box, different sound};
     \node[good, right=12mm of meta] (audio) {The waveform itself\\\footnotesize same sound, maybe no shared tag};
     \node[font=\large, dead] at ($(meta.north)+(0,0.55)$) {\textbf{X}};
     \node[font=\large, em] at ($(audio.north)+(0,0.55)$) {\checkmark};
   \end{tikzpicture}
-
-  \bigskip
-  \centering\footnotesize Sonic similarity: acoustic properties, not labels or authorship
 \end{frame}
 
 % ===================================================================
@@ -97,9 +92,8 @@
   \end{tikzpicture}
 
   \bigskip
-  \small Per-segment embeddings are cached, so the pooled song vector is
-  never the only thing we can look at --- segment-by-segment comparison
-  stays available (Section~\ref{sec:segments}).
+  \small Segment embeddings are cached, so comparisons aren't limited to the
+  pooled song vector --- more on that in Section~\ref{sec:segments}.
 \end{frame}
 
 % ===================================================================
@@ -109,35 +103,21 @@
 \begin{frame}{Do Similar Songs Form Groups?}
   \begin{columns}[c]
     \begin{column}{0.46\textwidth}
-      \begin{itemize}
-        \item 180 synthetic song vectors, \textbf{6 planted clusters}
-        \item Mutual-$k$NN similarity graph
-        \item Automatic community detection (Louvain)
-      \end{itemize}
-      \bigskip
-      \begin{block}{Result}
-        All six clusters recovered \textbf{exactly}, no mixing between them.
-      \end{block}
-    \end{column}
-    \begin{column}{0.5\textwidth}
       \centering
       \includegraphics[width=\textwidth]{examples/communities_graph.png}
+      \centerline{\footnotesize 180 vectors, 6 planted clusters ---
+        all recovered exactly}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{examples/communities_heatmap.png}
+      \centerline{\footnotesize same result, but zoomed in}
     \end{column}
   \end{columns}
-\end{frame}
-
-\begin{frame}{The Catch: It's Barely Visible}
-  \centering
-  \includegraphics[width=0.56\textwidth]{examples/communities_heatmap.png}
 
   \bigskip
-  \begin{itemize}
-    \item Each dark block \emph{is} one of the six recovered communities
-    \item But look at the color scale: it only shows structure because
-      it is zoomed into the top few percentage points
-    \item CLAP similarities live in a narrow, high band ---
-      \textbf{rank order} is the real signal, not an absolute threshold
-  \end{itemize}
+  \small CLAP similarities live in a narrow, high band ---
+  \textbf{rank order} is the real signal, not an absolute threshold.
 \end{frame}
 
 % ===================================================================
@@ -146,44 +126,34 @@
 % ===================================================================
 
 \begin{frame}{Averaging Can Miss a Shared Moment}
-  Mean-pooling a song's segments answers ``alike \emph{on average}.''
-  It can miss two songs that share just \textbf{one} distinctive section.
+  Mean-pooling answers ``alike \emph{on average}'' --- it can miss two songs
+  that share just \textbf{one} distinctive section.
 
   \bigskip
   \begin{columns}[c]
-    \begin{column}{0.5\textwidth}
-      \centering
-      \includegraphics[width=\textwidth]{examples/segment_selfsim.png}
-      \centerline{\footnotesize one song vs.\ itself: its own sections}
-    \end{column}
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.42\textwidth}
       \centering
       \includegraphics[width=\textwidth]{examples/segment_cross.png}
-      \centerline{\footnotesize two songs: the shared section lights up}
+      \centerline{\footnotesize the shared section lights up}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{tabular}{lrr}
+        \toprule
+        Candidate & Whole-song & Best-segment \\
+        \midrule
+        Shares a section (A) & 0.16          & \textbf{0.93} \\
+        Shares a section (B) & 0.21          & \textbf{0.91} \\
+        Decoy (no section)   & \textbf{0.54} & 0.69 \\
+        \bottomrule
+      \end{tabular}
     \end{column}
   \end{columns}
-\end{frame}
-
-\begin{frame}{Song-Level vs.\ Segment-Level: A Real Difference}
-  Synthetic test: two candidates each share one section with the query;
-  a ``decoy'' shares no section but is diffusely similar on average.
-
-  \bigskip
-  \centering
-  \begin{tabular}{lrr}
-    \toprule
-    Candidate & Whole-song similarity & Best-segment similarity \\
-    \midrule
-    Shares one section (A)    & 0.16            & \textbf{0.93} \\
-    Shares one section (B)    & 0.21            & \textbf{0.91} \\
-    Decoy (no shared section) & \textbf{0.54}   & 0.69 \\
-    \bottomrule
-  \end{tabular}
 
   \bigskip
   \begin{alertblock}{Whole-song similarity is fooled}
-    It ranks the decoy \textbf{highest}. Comparing at the segment level
-    ranks all three correctly.
+    It ranks the decoy \textbf{highest}. Segment-level comparison ranks
+    all three correctly.
   \end{alertblock}
 \end{frame}
 
@@ -191,70 +161,32 @@
 \section{A First Look at Real Audio}
 % ===================================================================
 
-\begin{frame}{A First Look at Real Audio}
-  First non-synthetic test: 10 short, real, licensed clips ---
-  classical, ragtime, electronic, a pop song, solo trumpet, plus a bird
-  call and a whale call as an out-of-distribution check.
-
-  \bigskip
-  \centering
-  \includegraphics[width=0.5\textwidth]{examples/real_communities_heatmap.png}
-
-  \bigskip
-  \begin{itemize}
-    \item First pass: communities grouped by raw \emph{texture}, not genre
-    \item Surprise: solo trumpet grouped with the bird call and whale
-      song --- all three sparse, sustained, tonal sounds
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{Plot Twist: A Broken Checkpoint}
-  \centering
-  \begin{tikzpicture}[
-      card/.style={rounded corners=5pt, minimum width=4.6cm, minimum height=2.0cm,
-        align=center, text=white, inner sep=4pt}]
-    \node[card, fill=dead] (bad) {{\fontsize{22}{24}\selectfont\bfseries 0.993}\\[3pt]
-      {\footnotesize cosine: trumpet vs.\ electronic}\\[-1pt]
-      {\footnotesize \texttt{larger\_clap\_music} (old)}};
-    \node[card, fill=em, right=5mm of bad] (good) {{\fontsize{22}{24}\selectfont\bfseries 0.44}\\[3pt]
-      {\footnotesize same two clips}\\[-1pt]
-      {\footnotesize \texttt{larger\_clap\_general} (new)}};
-  \end{tikzpicture}
-
-  \bigskip
-  \begin{itemize}
-    \item The old checkpoint mapped unrelated audio to nearly
-      \textbf{identical} embeddings --- on both CPU and MPS
-    \item Corroborated independently: an open mteb issue and a
-      discussion thread on the model's own HuggingFace page
-    \item Fix: switch checkpoints, pin the exact revision, and make
-      caches invalidate on checkpoint/revision change
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{After the Fix}
+\begin{frame}{Real Audio: A Broken Checkpoint, Then a Fix}
   \begin{columns}[c]
-    \begin{column}{0.55\textwidth}
-      \begin{itemize}
-        \item Correct top-1 matches now for classical orchestral music,
-          the bird call, and solo trumpet
-        \item ``Electronic drum and bass'' still fails on this tiny,
-          10-clip demo corpus
-        \item Still a diagnostic check, not a benchmark
-      \end{itemize}
-      \bigskip
-      \begin{exampleblock}{A promising early sign}
-        Even under the old, broken checkpoint, one real song's segments
-        compared \emph{against each other} showed a visibly distinct
-        stretch partway through the track --- real section structure,
-        pending re-validation with the fixed model.
-      \end{exampleblock}
-    \end{column}
-    \begin{column}{0.4\textwidth}
+    \begin{column}{0.44\textwidth}
       \centering
-      \includegraphics[width=\textwidth]{examples/selfsim_fishin.png}
+      \includegraphics[width=\textwidth]{examples/real_communities_heatmap.png}
+      \centerline{\footnotesize 10 real clips: trumpet grouped with bird \&
+        whale calls}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[
+          card/.style={rounded corners=5pt, minimum width=3.6cm, minimum height=1.7cm,
+            align=center, text=white, inner sep=3pt, font=\scriptsize}]
+        \node[card, fill=dead] (bad) {{\fontsize{16}{18}\selectfont\bfseries 0.993}\\[2pt]
+          trumpet vs.\ electronic\\\texttt{clap\_music} (old)};
+        \node[card, fill=em, below=3mm of bad] (good) {{\fontsize{16}{18}\selectfont\bfseries 0.44}\\[2pt]
+          same two clips\\\texttt{clap\_general} (new)};
+      \end{tikzpicture}
     \end{column}
   \end{columns}
+
+  \bigskip
+  \small The old checkpoint mapped unrelated audio to nearly identical
+  embeddings (confirmed by an open mteb issue). Fixed by switching
+  checkpoints and pinning the revision; correct top-1 matches now hold
+  for classical, bird call, and trumpet.
 \end{frame}
 
 % ===================================================================
@@ -264,40 +196,23 @@
 \begin{frame}{The First Real Quantitative Result}
   \centering
   \begin{tikzpicture}[
-      card/.style={rounded corners=5pt, minimum width=3.5cm, minimum height=1.9cm,
-        align=center, text=white, inner sep=4pt}]
-    \node[card, fill=em] (a) {{\fontsize{20}{22}\selectfont\bfseries 1{,}000}\\[3pt]
-      {\footnotesize real tagged tracks}\\[-1pt]{\footnotesize 62.58 hrs, 699 artists}};
-    \node[card, fill=brand, right=3mm of a] (b) {{\fontsize{20}{22}\selectfont\bfseries 0.565}\\[3pt]
-      {\footnotesize precision@10}\\[-1pt]{\footnotesize vs.\ random 0.231}};
-    \node[card, fill=ll, right=3mm of b] (c) {{\fontsize{20}{22}\selectfont\bfseries 0.51}\\[3pt]
-      {\footnotesize text-query precision@10}\\[-1pt]{\footnotesize vs.\ random 0.079}};
+      card/.style={rounded corners=5pt, minimum width=3.2cm, minimum height=1.6cm,
+        align=center, text=white, inner sep=3pt, font=\scriptsize}]
+    \node[card, fill=em] (a) {{\fontsize{17}{19}\selectfont\bfseries 1{,}000}\\[2pt]
+      real tagged tracks};
+    \node[card, fill=brand, right=3mm of a] (b) {{\fontsize{17}{19}\selectfont\bfseries 0.565}\\[2pt]
+      precision@10 (vs.\ 0.231 random)};
+    \node[card, fill=ll, right=3mm of b] (c) {{\fontsize{17}{19}\selectfont\bfseries 0.51}\\[2pt]
+      text-query precision@10};
   \end{tikzpicture}
 
   \bigskip
-  \includegraphics[width=0.85\textwidth]{results/baseline-1000/precision.png}
-
-  \smallskip
-  {\footnotesize Same-artist candidates excluded; 95\% artist-cluster
-  interval 0.545--0.585.}
-\end{frame}
-
-\begin{frame}{Does Segment Reranking Help?}
-  \begin{itemize}
-    \item \textbf{Segment-max} (single best-matching pair): lowers
-      genre precision --- too easily fooled by one coincidental match
-    \item \textbf{Segment-chamfer} (every segment's best match, averaged):
-      no clear \emph{overall} gain --- paired delta $+0.002$,
-      95\% interval $[-0.005, +0.009]$
-    \item But chamfer's \textbf{mood/theme} gain is real: $+0.009$,
-      interval $[+0.002, +0.016]$ --- exploratory, one category
-  \end{itemize}
+  \includegraphics[width=0.7\textwidth]{results/baseline-1000/precision.png}
 
   \bigskip
-  \begin{block}{Decision}
-    Keep \textbf{song cosine} as the default. Revisit mood-focused
-    reranking once human listening evidence is in.
-  \end{block}
+  \small Segment reranking shows no clear overall gain (chamfer $\Delta
+  {+}0.002$, CI crosses 0), with an exploratory mood/theme gain only ---
+  \textbf{song cosine stays the default} pending listening validation.
 \end{frame}
 
 % ===================================================================
@@ -315,24 +230,14 @@ audio-sim query --key 1312250 --rerank chamfer --k 5
   \end{block}
 
   \bigskip
-  \textbf{Remaining work}
-  \begin{itemize}
-    \item Human listening validation --- worksheet built, 12 queries,
-      \textbf{no ratings supplied yet}
-    \item Decide on mood-focused reranking once that evidence is in
-    \item M2: compare a second encoder on the same sample and protocol
-  \end{itemize}
+  \textbf{Remaining work:} human listening validation (worksheet built,
+  no ratings yet); a second encoder (M2) on the same protocol.
 
   \bigskip
   {\small Code: \url{https://github.com/stbe33/audio-similarity-cds}}
-\end{frame}
-
-\begin{frame}{Thank You}
-  \centering
-  \Large Questions?
 
   \bigskip
-  \normalsize Thai Koehnle \quad Idhant Gode \quad Makhmut Omar
+  \centering\Large Thank you --- questions?
 \end{frame}
 
 \end{document}
