@@ -1,0 +1,11 @@
+# MERT encoder; same sample and segmentation as config.general.yaml.
+model:
+  name: mert
+  checkpoint: m-a-p/MERT-v1-95M
+  revision: 12af15fef9d0ac838c3f475bfbbf26d2060dd4f5
+  device: auto
+  batch_size: 16
+paths:
+  embeddings_dir: embeddings/mert
+  index_path: embeddings/mert/song_index.npz
+  subset_file: data/subset-1000.txt
