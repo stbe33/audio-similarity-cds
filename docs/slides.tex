@@ -124,7 +124,7 @@
 % ===================================================================
 
 \begin{frame}{Averaging Can Miss a Shared Moment}
-  Mean-pooling answers ``alike \emph{on average}'' --- it can miss two songs
+  Mean-pooling answers ``alike \emph{on average}''; it can miss two songs
   that share just \textbf{one} distinctive section.
 
   \bigskip
@@ -142,15 +142,15 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Song-Level vs.\ Segment-Level: A Real Difference}
-  Synthetic test: two candidates each share one section with the query;
+\begin{frame}{Song-Level vs.\ Segment-Level}
+  Our syntetic test shows that two candidates each share one section with the query;
   a ``decoy'' shares no section but is diffusely similar on average.
 
   \bigskip
   \centering
   \begin{tabular}{lrr}
     \toprule
-    Candidate & Whole-song similarity & Best-segment similarity \\
+    Candidate & Whole-song  & Best-segment  \\
     \midrule
     Shares one section (A)    & 0.16            & \textbf{0.93} \\
     Shares one section (B)    & 0.21            & \textbf{0.91} \\
@@ -169,13 +169,12 @@
 \section{A First Look at Real Audio}
 % ===================================================================
 
-\begin{frame}{Real Audio: A Broken Checkpoint, Then a Fix}
+\begin{frame}{Starting with Real Audio}
   \begin{columns}[c]
     \begin{column}{0.44\textwidth}
       \centering
       \includegraphics[width=\textwidth]{examples/real_communities_heatmap.png}
-      \centerline{\footnotesize 10 real clips: trumpet grouped with bird \&
-        whale calls}
+      \centerline{\footnotesize 10 real clips}
     \end{column}
     \begin{column}{0.52\textwidth}
       \centering
@@ -243,9 +242,14 @@ audio-sim query --key 1312250 --rerank chamfer --k 5
 
   \bigskip
   {\small Code: \url{https://github.com/stbe33/audio-similarity-cds}}
+\end{frame}
+
+\begin{frame}{Thank You}
+  \centering
+  \Large Thank you --- questions?
 
   \bigskip
-  \centering\Large Thank you --- questions?
+  \normalsize Thai Koehnle \quad Idhant Gode \quad Makhmut Omar
 \end{frame}
 
 \end{document}
