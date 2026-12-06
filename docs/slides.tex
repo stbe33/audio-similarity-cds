@@ -93,11 +93,11 @@
 
   \bigskip
   \small Segment embeddings are cached, so comparisons aren't limited to the
-  pooled song vector --- more on that in Section~\ref{sec:segments}.
+  pooled song vector.
 \end{frame}
 
 % ===================================================================
-\section{Does It Work? (Synthetic Checks)}
+\section{Synthetic Checks}
 % ===================================================================
 
 \begin{frame}{Do Similar Songs Form Groups?}
@@ -105,8 +105,7 @@
     \begin{column}{0.46\textwidth}
       \centering
       \includegraphics[width=\textwidth]{examples/communities_graph.png}
-      \centerline{\footnotesize 180 vectors, 6 planted clusters ---
-        all recovered exactly}
+      \centerline{\footnotesize 180 vectors, 6 planted clusters}
     \end{column}
     \begin{column}{0.46\textwidth}
       \centering
@@ -116,8 +115,7 @@
   \end{columns}
 
   \bigskip
-  \small CLAP similarities live in a narrow, high band ---
-  \textbf{rank order} is the real signal, not an absolute threshold.
+  \small CLAP similarities live in a narrow, high band
 \end{frame}
 
 % ===================================================================
@@ -131,24 +129,34 @@
 
   \bigskip
   \begin{columns}[c]
-    \begin{column}{0.42\textwidth}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{examples/segment_selfsim.png}
+      \centerline{\footnotesize one song vs.\ itself: its own sections}
+    \end{column}
+    \begin{column}{0.5\textwidth}
       \centering
       \includegraphics[width=\textwidth]{examples/segment_cross.png}
-      \centerline{\footnotesize the shared section lights up}
-    \end{column}
-    \begin{column}{0.54\textwidth}
-      \small
-      \begin{tabular}{lrr}
-        \toprule
-        Candidate & Whole-song & Best-segment \\
-        \midrule
-        Shares a section (A) & 0.16          & \textbf{0.93} \\
-        Shares a section (B) & 0.21          & \textbf{0.91} \\
-        Decoy (no section)   & \textbf{0.54} & 0.69 \\
-        \bottomrule
-      \end{tabular}
+      \centerline{\footnotesize two songs: the shared section lights up}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}{Song-Level vs.\ Segment-Level: A Real Difference}
+  Synthetic test: two candidates each share one section with the query;
+  a ``decoy'' shares no section but is diffusely similar on average.
+
+  \bigskip
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Candidate & Whole-song similarity & Best-segment similarity \\
+    \midrule
+    Shares one section (A)    & 0.16            & \textbf{0.93} \\
+    Shares one section (B)    & 0.21            & \textbf{0.91} \\
+    Decoy (no shared section) & \textbf{0.54}   & 0.69 \\
+    \bottomrule
+  \end{tabular}
 
   \bigskip
   \begin{alertblock}{Whole-song similarity is fooled}
